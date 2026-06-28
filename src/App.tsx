@@ -3,6 +3,7 @@ import {
   Sparkles, ChefHat, Heart, Calendar, ArrowRight, Trash2, Globe, BookOpen, 
   Flame, Clock, Award, Info, RefreshCw, X, ChevronRight, Plus, AlertCircle, Bookmark, Utensils
 } from "lucide-react";
+import { motion, AnimatePresence } from "motion/react";
 import IngredientSelector from "./components/IngredientSelector";
 import DietarySelector from "./components/DietarySelector";
 import RecipeCard from "./components/RecipeCard";
@@ -261,7 +262,9 @@ export default function App() {
           </div>
 
           <div className="flex items-center gap-1 bg-stone-100 p-1 rounded-xl" id="nav-tabs">
-            <button
+            <motion.button
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
               onClick={() => setActiveTab("explore")}
               className={`px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
                 activeTab === "explore"
@@ -271,8 +274,10 @@ export default function App() {
               id="tab-explore"
             >
               Explore Matches
-            </button>
-            <button
+            </motion.button>
+            <motion.button
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
               onClick={() => setActiveTab("favorites")}
               className={`px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center gap-1.5 ${
                 activeTab === "favorites"
@@ -283,8 +288,10 @@ export default function App() {
             >
               <Heart className="w-3.5 h-3.5 fill-current" />
               Saved ({favorites.length})
-            </button>
-            <button
+            </motion.button>
+            <motion.button
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
               onClick={() => setActiveTab("planner")}
               className={`px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center gap-1.5 ${
                 activeTab === "planner"
@@ -295,7 +302,7 @@ export default function App() {
             >
               <Calendar className="w-3.5 h-3.5" />
               Meal Planner
-            </button>
+            </motion.button>
           </div>
         </div>
       </header>
@@ -324,13 +331,15 @@ export default function App() {
               "Tell Gusto.AI what's in your cupboard, and our culinary engine will trace your ingredients to authentic, traditional dishes cooked in households across the world."
             </p>
             
-            <button
+            <motion.button
+              whileHover={{ scale: 1.03, boxShadow: "0 10px 15px -3px rgba(199, 82, 42, 0.3)" }}
+              whileTap={{ scale: 0.97 }}
               onClick={handleGenerateRecipes}
               disabled={loading || selectedIngredients.length === 0}
               className={`w-full py-3.5 px-6 rounded-xl text-xs font-bold uppercase tracking-widest text-white shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer ${
                 loading 
                   ? "bg-stone-400 cursor-not-allowed" 
-                  : "bg-[#C7522A] hover:bg-[#b0431f] active:scale-[0.98]"
+                  : "bg-[#C7522A] hover:bg-[#b0431f]"
               }`}
               id="generate-recipes-btn"
             >
@@ -345,7 +354,7 @@ export default function App() {
                   Find Global Recipes
                 </>
               )}
-            </button>
+            </motion.button>
           </div>
 
           {/* Prompt status feedback */}
@@ -362,180 +371,205 @@ export default function App() {
 
         {/* Right Side: Tab Contents */}
         <section className="lg:col-span-8 flex flex-col overflow-hidden" id="workspace-content">
-          
-          {/* TAB 1: EXPLORE MATCHES */}
-          {activeTab === "explore" && (
-            <div className="flex-1 flex flex-col gap-6" id="explore-panel">
-              <div className="flex flex-col md:flex-row md:items-end justify-between gap-2 border-b border-[#1A1A1A]/10 pb-4">
-                <div>
-                  <h3 className="text-4xl md:text-5xl font-serif italic tracking-tighter text-[#1A1A1A]">Curated Matches</h3>
-                  <p className="text-xs font-medium text-stone-500 mt-1">
-                    Authentic regional recipes that highlight the ingredients you have on hand.
-                  </p>
-                </div>
-                <p className="text-[10px] font-bold uppercase tracking-widest text-stone-400 shrink-0">
-                  {recipes.length} Global Recommendations Found
-                </p>
-              </div>
-
-              {/* Instant-Load Cache Banner */}
-              {recipeSource === "cached" && (
-                <div className="p-3.5 bg-emerald-50 border border-emerald-100 text-emerald-800 rounded-2xl flex items-center gap-2.5 text-xs animate-in fade-in duration-300" id="cache-indicator">
-                  <span className="w-2 h-2 bg-emerald-500 rounded-full animate-ping" />
+          <AnimatePresence mode="wait">
+            
+            {/* TAB 1: EXPLORE MATCHES */}
+            {activeTab === "explore" && (
+              <motion.div
+                key="explore"
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -15 }}
+                transition={{ duration: 0.22, ease: "easeOut" }}
+                className="flex-1 flex flex-col gap-6"
+                id="explore-panel"
+              >
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-2 border-b border-[#1A1A1A]/10 pb-4">
                   <div>
-                    <span className="font-bold uppercase tracking-wider text-[9px] bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded mr-2">Instant Cache Hit</span>
-                    <span className="text-stone-600 font-semibold">Loaded in 1ms! Serving saved recipes matching your selected pantry.</span>
-                  </div>
-                </div>
-              )}
-
-              {/* Graceful Connection Fallback Banner */}
-              {recipeSource === "fallback" && (
-                <div className="p-4 bg-[#F9F7F2] border border-[#C7522A]/20 text-[#C7522A] rounded-2xl flex gap-3 text-xs animate-in slide-in-from-top-2 duration-300" id="fallback-indicator">
-                  <Info className="w-5 h-5 shrink-0 text-[#C7522A]" />
-                  <div>
-                    <span className="font-bold uppercase tracking-wider text-[9px] bg-[#C7522A] text-white px-2 py-0.5 rounded mr-2 inline-block mb-1">Localized Recipe Matcher</span>
-                    <p className="text-stone-700 font-semibold leading-relaxed">
-                      To provide instant speed and protect against API connection or rate-limit lag, we've dynamically extracted our high-fidelity, hand-crafted global classics matching your ingredients catalog.
+                    <h3 className="text-4xl md:text-5xl font-serif italic tracking-tighter text-[#1A1A1A]">Curated Matches</h3>
+                    <p className="text-xs font-medium text-stone-500 mt-1">
+                      Authentic regional recipes that highlight the ingredients you have on hand.
                     </p>
                   </div>
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-stone-400 shrink-0">
+                    {recipes.length} Global Recommendations Found
+                  </p>
                 </div>
-              )}
 
-              {loading ? (
-                <div className="flex-1 flex flex-col items-center justify-center py-20 text-center" id="recipe-loading">
-                  <div className="w-16 h-16 rounded-full border-4 border-dashed border-[#C7522A] animate-spin flex items-center justify-center mb-6">
-                    <ChefHat className="w-8 h-8 text-[#C7522A] animate-pulse" />
+                {/* Instant-Load Cache Banner */}
+                {recipeSource === "cached" && (
+                  <div className="p-3.5 bg-emerald-50 border border-emerald-100 text-emerald-800 rounded-2xl flex items-center gap-2.5 text-xs animate-in fade-in duration-300" id="cache-indicator">
+                    <span className="w-2 h-2 bg-emerald-500 rounded-full animate-ping" />
+                    <div>
+                      <span className="font-bold uppercase tracking-wider text-[9px] bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded mr-2">Instant Cache Hit</span>
+                      <span className="text-stone-600 font-semibold">Loaded in 1ms! Serving saved recipes matching your selected pantry.</span>
+                    </div>
                   </div>
-                  <h4 className="text-xl font-serif italic font-bold text-stone-800">Tracing global trade routes...</h4>
-                  <p className="text-stone-500 text-xs max-w-sm mt-2 leading-relaxed">
-                    Consulting traditional cooking manuals, culinary history journals, and nutritional calculations to curate authentic recipes for you.
-                  </p>
-                </div>
-              ) : recipes.length > 0 ? (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6" id="recipes-grid">
-                  {recipes.map((recipe) => (
-                    <RecipeCard
-                      key={recipe.id}
-                      recipe={recipe}
-                      onSelect={setSelectedRecipe}
-                      isFavorite={favorites.some((f) => f.id === recipe.id)}
-                      onToggleFavorite={handleToggleFavorite}
-                      selectedPantry={selectedIngredients}
-                    />
-                  ))}
-                </div>
-              ) : (
-                <div className="flex-1 text-center py-16 bg-white rounded-2xl border border-[#1A1A1A]/5 p-8" id="empty-recipes">
-                  <p className="text-stone-400 text-sm mb-4">No culinary routes matched your pantry ingredients. Try adding basic staples like Onion, Tomato, Garlic, Rice, or Chicken.</p>
-                </div>
-              )}
-            </div>
-          )}
+                )}
 
-          {/* TAB 2: SAVED FAVORITES */}
-          {activeTab === "favorites" && (
-            <div className="flex-1 flex flex-col gap-6" id="favorites-panel">
-              <div className="flex flex-col md:flex-row md:items-end justify-between gap-2 border-b border-[#1A1A1A]/10 pb-4">
-                <div>
-                  <h3 className="text-4xl md:text-5xl font-serif italic tracking-tighter text-[#1A1A1A]">My Culinary Library</h3>
-                  <p className="text-xs font-medium text-stone-500 mt-1">
-                    Your personal vault of authentic global dishes and regional secrets.
-                  </p>
-                </div>
-                <p className="text-[10px] font-bold uppercase tracking-widest text-stone-400 shrink-0">
-                  {favorites.length} Saved Recipes
-                </p>
-              </div>
-
-              {favorites.length > 0 ? (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6" id="favorites-grid">
-                  {favorites.map((recipe) => (
-                    <RecipeCard
-                      key={recipe.id}
-                      recipe={recipe}
-                      onSelect={setSelectedRecipe}
-                      isFavorite={true}
-                      onToggleFavorite={handleToggleFavorite}
-                      selectedPantry={selectedIngredients}
-                    />
-                  ))}
-                </div>
-              ) : (
-                <div className="text-center py-20 bg-white/60 border border-[#1A1A1A]/10 rounded-2xl p-8" id="empty-favorites">
-                  <Heart className="w-12 h-12 text-stone-300 mx-auto mb-4" />
-                  <h4 className="font-serif italic text-lg font-bold text-stone-700">Your library is currently empty</h4>
-                  <p className="text-stone-400 text-xs max-w-sm mx-auto mt-1 leading-relaxed">
-                    Browse the matches on the explore tab, click the heart icon on any recipe, and it will be permanently saved here for quick cooking access.
-                  </p>
-                </div>
-              )}
-            </div>
-          )}
-
-          {/* TAB 3: WEEKLY MEAL PLANNER */}
-          {activeTab === "planner" && (
-            <div className="flex-1 flex flex-col gap-6" id="planner-panel">
-              <div className="flex flex-col md:flex-row md:items-end justify-between gap-2 border-b border-[#1A1A1A]/10 pb-4">
-                <div>
-                  <h3 className="text-4xl md:text-5xl font-serif italic tracking-tighter text-[#1A1A1A]">Weekly Menu</h3>
-                  <p className="text-xs font-medium text-stone-500 mt-1">
-                    Design a beautifully balanced global menu for the days ahead.
-                  </p>
-                </div>
-                <button
-                  onClick={() => saveMealPlan({
-                    Monday: [], Tuesday: [], Wednesday: [], Thursday: [], Friday: [], Saturday: [], Sunday: []
-                  })}
-                  className="text-xs font-bold text-rose-600 hover:text-rose-800 transition-colors flex items-center gap-1 cursor-pointer"
-                  id="reset-planner-btn"
-                >
-                  <Trash2 className="w-3.5 h-3.5" />
-                  Reset Week
-                </button>
-              </div>
-
-              <div className="space-y-4 max-h-[70vh] overflow-y-auto pr-1" id="planner-days">
-                {Object.keys(mealPlan).map((day) => (
-                  <div key={day} className="bg-white border border-[#1A1A1A]/10 rounded-2xl p-5 flex flex-col md:flex-row gap-4 justify-between items-start md:items-center" id={`planner-day-${day}`}>
-                    <div className="w-28 shrink-0">
-                      <h4 className="font-serif font-black text-lg text-[#C7522A]">{day}</h4>
-                      <p className="text-[10px] uppercase font-bold text-stone-400 tracking-wider">
-                        {mealPlan[day].length} planned
+                {/* Graceful Connection Fallback Banner */}
+                {recipeSource === "fallback" && (
+                  <div className="p-4 bg-[#F9F7F2] border border-[#C7522A]/20 text-[#C7522A] rounded-2xl flex gap-3 text-xs animate-in slide-in-from-top-2 duration-300" id="fallback-indicator">
+                    <Info className="w-5 h-5 shrink-0 text-[#C7522A]" />
+                    <div>
+                      <span className="font-bold uppercase tracking-wider text-[9px] bg-[#C7522A] text-white px-2 py-0.5 rounded mr-2 inline-block mb-1">Localized Recipe Matcher</span>
+                      <p className="text-stone-700 font-semibold leading-relaxed">
+                        To provide instant speed and protect against API connection or rate-limit lag, we've dynamically extracted our high-fidelity, hand-crafted global classics matching your ingredients catalog.
                       </p>
                     </div>
-
-                    <div className="flex-1 flex flex-wrap gap-3">
-                      {mealPlan[day].length > 0 ? (
-                        mealPlan[day].map((recipe) => (
-                          <div 
-                            key={recipe.id}
-                            className="inline-flex items-center gap-2 pl-3 pr-2 py-1.5 bg-stone-50 hover:bg-stone-100 border border-stone-200 rounded-xl transition-colors text-xs"
-                            id={`planner-recipe-${recipe.id}`}
-                          >
-                            <span className="font-medium text-stone-800">{recipe.name}</span>
-                            <span className="px-1.5 py-0.5 bg-stone-200 text-stone-600 rounded-[6px] text-[9px] font-bold">
-                              {recipe.prepTime + recipe.cookTime}m
-                            </span>
-                            <button
-                              onClick={() => handleRemoveFromPlanner(day, recipe.id)}
-                              className="p-1 text-stone-400 hover:text-rose-600 rounded-full hover:bg-white transition-all cursor-pointer"
-                              title="Remove item"
-                            >
-                              <X className="w-3.5 h-3.5" />
-                            </button>
-                          </div>
-                        ))
-                      ) : (
-                        <p className="text-stone-400 text-xs italic">No dishes scheduled for this day yet.</p>
-                      )}
-                    </div>
                   </div>
-                ))}
-              </div>
-            </div>
-          )}
+                )}
 
+                {loading ? (
+                  <div className="flex-1 flex flex-col items-center justify-center py-20 text-center" id="recipe-loading">
+                    <div className="w-16 h-16 rounded-full border-4 border-dashed border-[#C7522A] animate-spin flex items-center justify-center mb-6">
+                      <ChefHat className="w-8 h-8 text-[#C7522A] animate-pulse" />
+                    </div>
+                    <h4 className="text-xl font-serif italic font-bold text-stone-800">Tracing global trade routes...</h4>
+                    <p className="text-stone-500 text-xs max-w-sm mt-2 leading-relaxed">
+                      Consulting traditional cooking manuals, culinary history journals, and nutritional calculations to curate authentic recipes for you.
+                    </p>
+                  </div>
+                ) : recipes.length > 0 ? (
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6" id="recipes-grid">
+                    {recipes.map((recipe) => (
+                      <RecipeCard
+                        key={recipe.id}
+                        recipe={recipe}
+                        onSelect={setSelectedRecipe}
+                        isFavorite={favorites.some((f) => f.id === recipe.id)}
+                        onToggleFavorite={handleToggleFavorite}
+                        selectedPantry={selectedIngredients}
+                      />
+                    ))}
+                  </div>
+                ) : (
+                  <div className="flex-1 text-center py-16 bg-white rounded-2xl border border-[#1A1A1A]/5 p-8" id="empty-recipes">
+                    <p className="text-stone-400 text-sm mb-4">No culinary routes matched your pantry ingredients. Try adding basic staples like Onion, Tomato, Garlic, Rice, or Chicken.</p>
+                  </div>
+                )}
+              </motion.div>
+            )}
+
+            {/* TAB 2: SAVED FAVORITES */}
+            {activeTab === "favorites" && (
+              <motion.div
+                key="favorites"
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -15 }}
+                transition={{ duration: 0.22, ease: "easeOut" }}
+                className="flex-1 flex flex-col gap-6"
+                id="favorites-panel"
+              >
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-2 border-b border-[#1A1A1A]/10 pb-4">
+                  <div>
+                    <h3 className="text-4xl md:text-5xl font-serif italic tracking-tighter text-[#1A1A1A]">My Culinary Library</h3>
+                    <p className="text-xs font-medium text-stone-500 mt-1">
+                      Your personal vault of authentic global dishes and regional secrets.
+                    </p>
+                  </div>
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-stone-400 shrink-0">
+                    {favorites.length} Saved Recipes
+                  </p>
+                </div>
+
+                {favorites.length > 0 ? (
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6" id="favorites-grid">
+                    {favorites.map((recipe) => (
+                      <RecipeCard
+                        key={recipe.id}
+                        recipe={recipe}
+                        onSelect={setSelectedRecipe}
+                        isFavorite={true}
+                        onToggleFavorite={handleToggleFavorite}
+                        selectedPantry={selectedIngredients}
+                      />
+                    ))}
+                  </div>
+                ) : (
+                  <div className="text-center py-20 bg-white/60 border border-[#1A1A1A]/10 rounded-2xl p-8" id="empty-favorites">
+                    <Heart className="w-12 h-12 text-stone-300 mx-auto mb-4" />
+                    <h4 className="font-serif italic text-lg font-bold text-stone-700">Your library is currently empty</h4>
+                    <p className="text-stone-400 text-xs max-w-sm mx-auto mt-1 leading-relaxed">
+                      Browse the matches on the explore tab, click the heart icon on any recipe, and it will be permanently saved here for quick cooking access.
+                    </p>
+                  </div>
+                )}
+              </motion.div>
+            )}
+
+            {/* TAB 3: WEEKLY MEAL PLANNER */}
+            {activeTab === "planner" && (
+              <motion.div
+                key="planner"
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -15 }}
+                transition={{ duration: 0.22, ease: "easeOut" }}
+                className="flex-1 flex flex-col gap-6"
+                id="planner-panel"
+              >
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-2 border-b border-[#1A1A1A]/10 pb-4">
+                  <div>
+                    <h3 className="text-4xl md:text-5xl font-serif italic tracking-tighter text-[#1A1A1A]">Weekly Menu</h3>
+                    <p className="text-xs font-medium text-stone-500 mt-1">
+                      Design a beautifully balanced global menu for the days ahead.
+                    </p>
+                  </div>
+                  <button
+                    onClick={() => saveMealPlan({
+                      Monday: [], Tuesday: [], Wednesday: [], Thursday: [], Friday: [], Saturday: [], Sunday: []
+                    })}
+                    className="text-xs font-bold text-rose-600 hover:text-rose-800 transition-colors flex items-center gap-1 cursor-pointer"
+                    id="reset-planner-btn"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                    Reset Week
+                  </button>
+                </div>
+
+                <div className="space-y-4 max-h-[70vh] overflow-y-auto pr-1" id="planner-days">
+                  {Object.keys(mealPlan).map((day) => (
+                    <div key={day} className="bg-white border border-[#1A1A1A]/10 rounded-2xl p-5 flex flex-col md:flex-row gap-4 justify-between items-start md:items-center" id={`planner-day-${day}`}>
+                      <div className="w-28 shrink-0">
+                        <h4 className="font-serif font-black text-lg text-[#C7522A]">{day}</h4>
+                        <p className="text-[10px] uppercase font-bold text-stone-400 tracking-wider">
+                          {mealPlan[day].length} planned
+                        </p>
+                      </div>
+
+                      <div className="flex-1 flex flex-wrap gap-3">
+                        {mealPlan[day].length > 0 ? (
+                          mealPlan[day].map((recipe) => (
+                            <div 
+                              key={recipe.id}
+                              className="inline-flex items-center gap-2 pl-3 pr-2 py-1.5 bg-stone-50 hover:bg-stone-100 border border-stone-200 rounded-xl transition-colors text-xs"
+                              id={`planner-recipe-${recipe.id}`}
+                            >
+                              <span className="font-medium text-stone-800">{recipe.name}</span>
+                              <span className="px-1.5 py-0.5 bg-stone-200 text-stone-600 rounded-[6px] text-[9px] font-bold">
+                                {recipe.prepTime + recipe.cookTime}m
+                              </span>
+                              <button
+                                onClick={() => handleRemoveFromPlanner(day, recipe.id)}
+                                className="p-1 text-stone-400 hover:text-rose-600 rounded-full hover:bg-white transition-all cursor-pointer"
+                                title="Remove item"
+                              >
+                                <X className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
+                          ))
+                        ) : (
+                          <p className="text-stone-400 text-xs italic">No dishes scheduled for this day yet.</p>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </section>
 
       </main>
@@ -570,15 +604,17 @@ export default function App() {
       </footer>
 
       {/* Recipe Detail Modal */}
-      {selectedRecipe && (
-        <RecipeDetail
-          recipe={selectedRecipe}
-          onClose={() => setSelectedRecipe(null)}
-          isFavorite={favorites.some((f) => f.id === selectedRecipe.id)}
-          onToggleFavorite={handleToggleFavorite}
-          onAddToPlanner={handleAddToPlanner}
-        />
-      )}
+      <AnimatePresence>
+        {selectedRecipe && (
+          <RecipeDetail
+            recipe={selectedRecipe}
+            onClose={() => setSelectedRecipe(null)}
+            isFavorite={favorites.some((f) => f.id === selectedRecipe.id)}
+            onToggleFavorite={handleToggleFavorite}
+            onAddToPlanner={handleAddToPlanner}
+          />
+        )}
+      </AnimatePresence>
 
       {/* Chef Gusto AI Chat Assistant */}
       <ChefGustoChat activeRecipe={selectedRecipe} />

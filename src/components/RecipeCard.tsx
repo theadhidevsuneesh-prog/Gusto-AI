@@ -1,5 +1,6 @@
 import React from "react";
 import { Clock, Award, Globe, Heart, CheckCircle2, ChevronRight } from "lucide-react";
+import { motion } from "motion/react";
 import { Recipe } from "../types";
 
 interface RecipeCardProps {
@@ -28,12 +29,16 @@ export default function RecipeCard({
     : 0;
 
   return (
-    <div 
-      className="bg-white border border-[#1A1A1A]/10 rounded-2xl overflow-hidden hover:border-[#C7522A] hover:shadow-md transition-all flex flex-col group h-full relative"
+    <motion.div 
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      whileHover={{ y: -6, boxShadow: "0 10px 30px -10px rgba(199, 82, 42, 0.12)", borderColor: "#C7522A" }}
+      transition={{ type: "spring", stiffness: 300, damping: 20 }}
+      className="bg-white border border-[#1A1A1A]/10 rounded-2xl overflow-hidden flex flex-col group h-full relative"
       id={`recipe-card-${recipe.id}`}
     >
       {/* Decorative Food Icon background for Artistic Flair */}
-      <div className="absolute top-4 left-4 text-2xl opacity-20 group-hover:scale-110 transition-transform select-none pointer-events-none">
+      <div className="absolute top-4 left-4 text-2xl opacity-20 group-hover:scale-115 transition-transform select-none pointer-events-none duration-300">
         {recipe.originCountry.toLowerCase().includes("mexic") ? "🌮" : 
          recipe.originCountry.toLowerCase().includes("maroc") || recipe.originCountry.toLowerCase().includes("moroc") ? "🥘" :
          recipe.originCountry.toLowerCase().includes("indi") ? "🍛" : 
@@ -51,7 +56,9 @@ export default function RecipeCard({
               <span className="text-[10px] font-bold text-[#C7522A] uppercase tracking-wider">
                 {pantryPercentage}% Match
               </span>
-              <button
+              <motion.button
+                whileHover={{ scale: 1.15 }}
+                whileTap={{ scale: 0.85 }}
                 onClick={(e) => {
                   e.stopPropagation();
                   onToggleFavorite(recipe);
@@ -64,8 +71,8 @@ export default function RecipeCard({
                 title={isFavorite ? "Remove from Favorites" : "Save to Favorites"}
                 id={`favorite-btn-${recipe.id}`}
               >
-                <Heart className={`w-3.5 h-3.5 ${isFavorite ? "fill-rose-500" : ""}`} />
-              </button>
+                <Heart className={`w-3.5 h-3.5 transition-colors duration-250 ${isFavorite ? "fill-rose-500 text-rose-500" : ""}`} />
+              </motion.button>
             </div>
           </div>
 
@@ -127,9 +134,11 @@ export default function RecipeCard({
               </span>
             </div>
             <div className="w-full bg-[#E8E4D9] rounded-full h-1 overflow-hidden">
-              <div 
-                className="bg-[#C7522A] h-full rounded-full transition-all duration-500"
-                style={{ width: `${Math.min(pantryPercentage, 100)}%` }}
+              <motion.div 
+                initial={{ width: 0 }}
+                animate={{ width: `${Math.min(pantryPercentage, 100)}%` }}
+                transition={{ duration: 0.8, ease: "easeOut" }}
+                className="bg-[#C7522A] h-full rounded-full"
               />
             </div>
           </div>
@@ -137,14 +146,15 @@ export default function RecipeCard({
       </div>
 
       {/* Button footer */}
-      <button
+      <motion.button
+        whileHover={{ backgroundColor: "#C7522A" }}
         onClick={() => onSelect(recipe)}
-        className="w-full bg-[#1A1A1A] group-hover:bg-[#C7522A] py-3 flex items-center justify-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-white transition-all cursor-pointer"
+        className="w-full bg-[#1A1A1A] py-3 flex items-center justify-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-white transition-all cursor-pointer"
         id={`view-recipe-btn-${recipe.id}`}
       >
         View Cultural Recipe Steps
-        <ChevronRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-      </button>
-    </div>
+        <ChevronRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1.5" />
+      </motion.button>
+    </motion.div>
   );
 }

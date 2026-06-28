@@ -1,5 +1,6 @@
 import React from "react";
 import { ShieldCheck, Globe, Check } from "lucide-react";
+import { motion } from "motion/react";
 
 interface DietarySelectorProps {
   dietaryRestrictions: string[];
@@ -60,8 +61,10 @@ export default function DietarySelector({
           {DIETARY_OPTIONS.map((opt) => {
             const isChecked = dietaryRestrictions.includes(opt.id);
             return (
-              <button
+              <motion.button
                 key={opt.id}
+                whileHover={{ scale: 1.02, y: -0.5 }}
+                whileTap={{ scale: 0.98 }}
                 onClick={() => toggleRestriction(opt.id)}
                 className={`flex items-start gap-2 p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
                   isChecked
@@ -83,7 +86,7 @@ export default function DietarySelector({
                   <p className="font-bold text-[10px] uppercase tracking-wider leading-none">{opt.label}</p>
                   <p className="text-[9px] text-stone-400 mt-1 leading-none font-medium">{opt.desc}</p>
                 </div>
-              </button>
+              </motion.button>
             );
           })}
         </div>
@@ -99,8 +102,10 @@ export default function DietarySelector({
           {CUISINES.map((cuis) => {
             const isSelected = cuisinePreference === cuis.id;
             return (
-              <button
+              <motion.button
                 key={cuis.id}
+                whileHover={{ scale: 1.01, x: 2 }}
+                whileTap={{ scale: 0.99 }}
                 onClick={() => onChangeCuisine(cuis.id)}
                 className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl border text-left text-[11px] font-bold uppercase tracking-wider cursor-pointer transition-all ${
                   isSelected
@@ -111,7 +116,7 @@ export default function DietarySelector({
               >
                 <span>{cuis.label}</span>
                 {isSelected && <Check className="w-3.5 h-3.5 text-white" />}
-              </button>
+              </motion.button>
             );
           })}
         </div>

@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Plus, X, Search, Sparkles } from "lucide-react";
+import { motion, AnimatePresence } from "motion/react";
 
 interface IngredientSelectorProps {
   selectedIngredients: string[];
@@ -97,14 +98,16 @@ export default function IngredientSelector({ selectedIngredients, onChange }: In
             id="ingredient-search-input"
           />
         </div>
-        <button
+        <motion.button
+          whileHover={{ scale: 1.03 }}
+          whileTap={{ scale: 0.97 }}
           onClick={() => handleAdd(inputValue)}
           className="px-4 py-2.5 bg-[#1A1A1A] hover:bg-[#C7522A] text-white rounded-xl font-bold uppercase tracking-wider text-xs transition-colors flex items-center gap-1 shrink-0 cursor-pointer"
           id="add-ingredient-btn"
         >
           <Plus className="w-3.5 h-3.5" />
           Add
-        </button>
+        </motion.button>
       </div>
 
       {/* Selected ingredients list */}
@@ -112,22 +115,28 @@ export default function IngredientSelector({ selectedIngredients, onChange }: In
         <div className="mb-6">
           <p className="text-[10px] font-bold text-[#1A1A1A]/50 uppercase tracking-[0.15em] mb-2">My Current Pantry</p>
           <div className="flex flex-wrap gap-2 max-h-40 overflow-y-auto p-2 bg-[#F9F7F2] rounded-xl border border-dashed border-[#1A1A1A]/10">
-            {selectedIngredients.map((ingredient, idx) => (
-              <span
-                key={idx}
-                className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#C7522A] text-white font-bold text-[10px] uppercase rounded-full transition-all shadow-xs"
-                id={`selected-ingredient-${idx}`}
-              >
-                {ingredient}
-                <button
-                  onClick={() => handleRemove(idx)}
-                  className="p-0.5 hover:bg-black/10 rounded-full text-white/80 hover:text-white transition-colors cursor-pointer"
-                  aria-label={`Remove ${ingredient}`}
+            <AnimatePresence>
+              {selectedIngredients.map((ingredient, idx) => (
+                <motion.span
+                  key={ingredient + "-" + idx}
+                  initial={{ opacity: 0, scale: 0.8, y: 5 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.8, y: -5 }}
+                  transition={{ type: "spring", stiffness: 500, damping: 25 }}
+                  className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#C7522A] text-white font-bold text-[10px] uppercase rounded-full shadow-xs"
+                  id={`selected-ingredient-${idx}`}
                 >
-                  <X className="w-3 h-3" />
-                </button>
-              </span>
-            ))}
+                  {ingredient}
+                  <button
+                    onClick={() => handleRemove(idx)}
+                    className="p-0.5 hover:bg-black/10 rounded-full text-white/80 hover:text-white transition-colors cursor-pointer"
+                    aria-label={`Remove ${ingredient}`}
+                  >
+                    <X className="w-3 h-3" />
+                  </button>
+                </motion.span>
+              ))}
+            </AnimatePresence>
           </div>
         </div>
       ) : (
@@ -147,8 +156,10 @@ export default function IngredientSelector({ selectedIngredients, onChange }: In
                   (selected) => selected.toLowerCase() === item.toLowerCase()
                 );
                 return (
-                  <button
+                  <motion.button
                     key={itemIdx}
+                    whileHover={{ scale: 1.05, y: -1 }}
+                    whileTap={{ scale: 0.95 }}
                     onClick={() => {
                       if (isSelected) {
                         const idx = selectedIngredients.findIndex(
@@ -168,7 +179,7 @@ export default function IngredientSelector({ selectedIngredients, onChange }: In
                   >
                     {!isSelected && <Plus className="w-2.5 h-2.5 opacity-60" />}
                     {item}
-                  </button>
+                  </motion.button>
                 );
               })}
             </div>

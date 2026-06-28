@@ -3,6 +3,7 @@ import {
   X, Clock, Users, Flame, Globe, Check, Info, 
   HelpCircle, Sparkles, BookOpen, Utensils, Award, Calendar, Heart
 } from "lucide-react";
+import { motion, AnimatePresence } from "motion/react";
 import { Recipe } from "../types";
 
 interface RecipeDetailProps {
@@ -34,25 +35,34 @@ export default function RecipeDetail({
   };
 
   return (
-    <div 
+    <motion.div 
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
       className="fixed inset-0 z-50 bg-[#1A1A1A]/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto"
       onClick={onClose}
       id="recipe-detail-overlay"
     >
-      <div 
-        className="bg-[#F9F7F2] rounded-3xl w-full max-w-4xl shadow-xl overflow-hidden max-h-[90vh] flex flex-col border border-[#1A1A1A]/10 animate-in fade-in zoom-in-95 duration-150"
+      <motion.div 
+        initial={{ opacity: 0, scale: 0.93, y: 20 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        exit={{ opacity: 0, scale: 0.95, y: 15 }}
+        transition={{ type: "spring", damping: 25, stiffness: 350 }}
+        className="bg-[#F9F7F2] rounded-3xl w-full max-w-4xl shadow-xl overflow-hidden max-h-[90vh] flex flex-col border border-[#1A1A1A]/10"
         onClick={(e) => e.stopPropagation()}
         id={`recipe-detail-container-${recipe.id}`}
       >
         {/* Header Hero Area in deep terracotta */}
         <div className="bg-[#C7522A] text-white p-6 md:p-8 relative shrink-0">
-          <button 
+          <motion.button 
+            whileHover={{ scale: 1.1 }}
+            whileTap={{ scale: 0.9 }}
             onClick={onClose}
-            className="absolute top-4 right-4 p-2 bg-black/20 hover:bg-black/35 rounded-full text-white hover:scale-105 transition-all cursor-pointer"
+            className="absolute top-4 right-4 p-2 bg-black/20 hover:bg-black/35 rounded-full text-white cursor-pointer transition-colors"
             id="close-recipe-detail-btn"
           >
             <X className="w-5 h-5" />
-          </button>
+          </motion.button>
 
           <div className="flex flex-wrap items-center gap-2 mb-2">
             <span className="inline-flex items-center gap-1 px-3 py-1 bg-white/20 text-white font-bold text-[10px] tracking-wider uppercase rounded-full">
@@ -115,7 +125,9 @@ export default function RecipeDetail({
           <div className="flex flex-wrap items-center justify-between gap-4 p-4 bg-white border border-[#1A1A1A]/10 rounded-2xl shadow-xs">
             <div className="flex items-center gap-2">
               <p className="text-xs font-bold text-stone-500 uppercase tracking-wider">Save to my cultural collection?</p>
-              <button
+              <motion.button
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
                 onClick={() => onToggleFavorite(recipe)}
                 className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-[10px] font-bold uppercase tracking-wider transition-all border cursor-pointer ${
                   isFavorite 
@@ -126,41 +138,58 @@ export default function RecipeDetail({
               >
                 <Heart className={`w-3.5 h-3.5 ${isFavorite ? "fill-rose-600 text-rose-600" : ""}`} />
                 {isFavorite ? "Saved to Library" : "Save to Library"}
-              </button>
+              </motion.button>
             </div>
 
             <div className="relative">
               <div className="flex items-center gap-2">
-                {planSuccessMsg && (
-                  <span className="text-[10px] uppercase tracking-wider text-emerald-600 font-bold bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-100 animate-pulse">
-                    {planSuccessMsg}
-                  </span>
-                )}
-                <button
+                <AnimatePresence>
+                  {planSuccessMsg && (
+                    <motion.span 
+                      initial={{ opacity: 0, scale: 0.9, x: 10 }}
+                      animate={{ opacity: 1, scale: 1, x: 0 }}
+                      exit={{ opacity: 0, scale: 0.9 }}
+                      className="text-[10px] uppercase tracking-wider text-emerald-600 font-bold bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-100"
+                    >
+                      {planSuccessMsg}
+                    </motion.span>
+                  )}
+                </AnimatePresence>
+                <motion.button
+                  whileHover={{ scale: 1.03 }}
+                  whileTap={{ scale: 0.97 }}
                   onClick={() => setShowPlannerDropdown(!showPlannerDropdown)}
                   className="flex items-center gap-1.5 px-4 py-2 bg-[#1A1A1A] hover:bg-[#C7522A] text-white rounded-xl text-[10px] font-bold uppercase tracking-wider transition-colors cursor-pointer"
                   id={`add-to-planner-btn-${recipe.id}`}
                 >
                   <Calendar className="w-3.5 h-3.5" />
                   Schedule Menu
-                </button>
+                </motion.button>
               </div>
 
-              {showPlannerDropdown && (
-                <div className="absolute right-0 bottom-full mb-2 w-48 bg-white border border-[#1A1A1A]/10 rounded-xl shadow-lg z-50 py-1.5 animate-in fade-in slide-in-from-bottom-2 duration-100">
-                  <p className="px-3.5 py-1.5 text-[9px] font-bold text-stone-400 uppercase tracking-widest">Select a Day</p>
-                  {DAYS_OF_WEEK.map((day) => (
-                    <button
-                      key={day}
-                      onClick={() => handleSelectDay(day)}
-                      className="w-full text-left px-3.5 py-2 text-xs font-bold text-stone-700 hover:bg-[#F9F7F2] transition-colors cursor-pointer"
-                      id={`select-day-${day}`}
-                    >
-                      {day}
-                    </button>
-                  ))}
-                </div>
-              )}
+              <AnimatePresence>
+                {showPlannerDropdown && (
+                  <motion.div 
+                    initial={{ opacity: 0, scale: 0.95, y: 10 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.95, y: 5 }}
+                    transition={{ type: "spring", duration: 0.25 }}
+                    className="absolute right-0 bottom-full mb-2 w-48 bg-white border border-[#1A1A1A]/10 rounded-xl shadow-lg z-50 py-1.5"
+                  >
+                    <p className="px-3.5 py-1.5 text-[9px] font-bold text-stone-400 uppercase tracking-widest">Select a Day</p>
+                    {DAYS_OF_WEEK.map((day) => (
+                      <button
+                        key={day}
+                        onClick={() => handleSelectDay(day)}
+                        className="w-full text-left px-3.5 py-2 text-xs font-bold text-stone-700 hover:bg-[#F9F7F2] transition-colors cursor-pointer"
+                        id={`select-day-${day}`}
+                      >
+                        {day}
+                      </button>
+                    ))}
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
           </div>
 
@@ -314,7 +343,7 @@ export default function RecipeDetail({
           <span className="font-mono">RECIPE SPEC: {recipe.id.toUpperCase()}</span>
         </div>
 
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 }
