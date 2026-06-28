@@ -1,0 +1,6 @@
+{
+  "name": "AI Recipe Generator & Food Guide",
+  "description": "An AI-powered recipe finder that generates global recipes based on ingredients you have, complete with cultural background, nutritional highlights, and interesting food history.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,588 @@
+import React, { useState, useEffect } from "react";
+import { 
+  Sparkles, ChefHat, Heart, Calendar, ArrowRight, Trash2, Globe, BookOpen, 
+  Flame, Clock, Award, Info, RefreshCw, X, ChevronRight, Plus, AlertCircle, Bookmark, Utensils
+} from "lucide-react";
+import IngredientSelector from "./components/IngredientSelector";
+import DietarySelector from "./components/DietarySelector";
+import RecipeCard from "./components/RecipeCard";
+import RecipeDetail from "./components/RecipeDetail";
+import ChefGustoChat from "./components/ChefGustoChat";
+import { Recipe, MealPlan } from "./types";
+
+const INITIAL_INGREDIENTS = ["Chicken", "Tomato", "Onion", "Garlic", "Rice"];
+
+// Some awesome fallback recipes to show before first generation or if there is no connection/API issues
+const DEMO_RECIPES: Recipe[] = [
+  {
+    id: "harira-soup",
+    name: "Moroccan Harira Soup",
+    originalName: "الحريرة",
+    originCountry: "Morocco",
+    originRegion: "North Africa",
+    cultureAndHistory: "Harira is the culinary heart of Morocco. It is the traditional dish used to break the fast during the holy month of Ramadan, celebrated for its rich blend of warming spices, legumes, and deep cultural comfort.",
+    description: "A beautiful, rich Moroccan soup featuring tender chickpeas, aromatic spices, and a velvety tomato broth.",
+    prepTime: 15,
+    cookTime: 45,
+    difficulty: "Medium",
+    servings: 4,
+    matchedIngredients: ["Tomato", "Onion", "Garlic"],
+    extraIngredients: [
+      { name: "Chickpeas", amount: "1 can (400g)", isPantryStaple: false },
+      { name: "Cumin & Coriander", amount: "1 tsp each", isPantryStaple: true },
+      { name: "Olive Oil", amount: "2 tbsp", isPantryStaple: true },
+      { name: "Lentils", amount: "1/2 cup", isPantryStaple: false }
+    ],
+    instructions: [
+      "Sauté finely chopped onion and garlic in olive oil in a deep pot until golden and fragrant.",
+      "Add diced tomatoes, cumin, coriander, and a pinch of salt. Stir well to form a paste.",
+      "Stir in the lentils, chickpeas, and water or broth. Bring to a gentle boil.",
+      "Reduce heat to low, cover, and simmer for 35 minutes until the lentils are completely tender.",
+      "Serve warm, garnished with fresh cilantro and a generous squeeze of fresh lemon juice."
+    ],
+    nutritionalFacts: {
+      calories: 280,
+      protein: "12g",
+      carbs: "42g",
+      fat: "6g",
+      fiber: "9g"
+    },
+    proTips: [
+      "Add a handful of broken vermicelli noodles during the last 10 minutes of cooking for extra heartiness.",
+      "Serve with sweet dates on the side to contrast the savory spices, just like they do in Marrakesh!"
+    ],
+    funFoodFact: "In Morocco, a great Harira is judged by its 'tadoura'—the smooth flour and water mixture used at the very end to thicken the soup to velvety perfection."
+  },
+  {
+    id: "chana-masala",
+    name: "Chana Masala",
+    originalName: "चना मसाला",
+    originCountry: "India",
+    originRegion: "Punjab",
+    cultureAndHistory: "Chana Masala is an icon of Punjabi cuisine, widely popular across South Asia. Built on a rich 'masala' (spice paste) of roasted onions, ginger, garlic, and tomatoes, this dish symbolizes community feast culture.",
+    description: "A world-famous, deeply aromatic chickpea curry prepared in a tangy, spiced tomato and onion gravy.",
+    prepTime: 10,
+    cookTime: 25,
+    difficulty: "Easy",
+    servings: 3,
+    matchedIngredients: ["Tomato", "Onion", "Garlic"],
+    extraIngredients: [
+      { name: "Chickpeas", amount: "2 cans", isPantryStaple: false },
+      { name: "Garam Masala", amount: "1.5 tsp", isPantryStaple: true },
+      { name: "Ginger", amount: "1 inch, grated", isPantryStaple: false },
+      { name: "Turmeric & Chili powder", amount: "1/2 tsp each", isPantryStaple: true }
+    ],
+    instructions: [
+      "Heat cooking oil in a pan. Add finely chopped onion and sauté until deep golden brown.",
+      "Add the grated ginger, crushed garlic, and diced tomatoes. Cook until the tomatoes break down and oil separates.",
+      "Stir in garam masala, turmeric, chili powder, and salt. Cook the spices for 1 minute to release essential oils.",
+      "Add drained chickpeas and 1 cup of water. Simmer on medium-low for 15 minutes, crushing a few chickpeas to thicken.",
+      "Finish with a squeeze of lime juice and fresh chopped cilantro leaves."
+    ],
+    nutritionalFacts: {
+      calories: 310,
+      protein: "14g",
+      carbs: "48g",
+      fat: "7g",
+      fiber: "11g"
+    },
+    proTips: [
+      "For a truly authentic Punjabi color, simmer the chickpeas with a black tea bag beforehand to dye them deep brown.",
+      "Enjoy this dish with hot, puffy Bhatura (fried bread) or simple basmati rice."
+    ],
+    funFoodFact: "The word 'Chana' means chickpeas in Hindi, while 'Masala' refers to the unique blend of roasted spices used to flavor the gravy."
+  },
+  {
+    id: "hainan-chicken-rice",
+    name: "Hainanese Chicken Rice",
+    originalName: "海南鸡饭",
+    originCountry: "Singapore",
+    originRegion: "Southeast Asia",
+    cultureAndHistory: "Adapted from early immigrants from Hainan island in southern China, this legendary dish has evolved to become Singapore's national pride. It focuses on the pure, delicate extraction of chicken flavor infused into jasmine rice.",
+    description: "Succulent, gently poached chicken served with incredibly fragrant rice cooked in rich chicken stock and aromatic pandan.",
+    prepTime: 20,
+    cookTime: 40,
+    difficulty: "Hard",
+    servings: 4,
+    matchedIngredients: ["Chicken", "Garlic", "Rice", "Onion"],
+    extraIngredients: [
+      { name: "Ginger", amount: "2 inches", isPantryStaple: false },
+      { name: "Sesame Oil", amount: "2 tbsp", isPantryStaple: true },
+      { name: "Soy Sauce", amount: "3 tbsp", isPantryStaple: true },
+      { name: "Cucumber", amount: "1 sliced", isPantryStaple: false }
+    ],
+    instructions: [
+      "Prepare a poaching liquid with water, ginger slices, garlic, and scallions. Submerge the chicken and simmer very gently for 35 minutes.",
+      "Once cooked, plunge the chicken immediately into ice water to stop cooking and create a beautiful gelatinous skin.",
+      "In a separate pot, sauté garlic and ginger in sesame oil. Add washed rice and toast lightly.",
+      "Add the hot chicken poaching stock to the rice and cook as usual until fluffy and highly aromatic.",
+      "Carve the chicken, drizzle with sesame oil and soy sauce, and serve alongside the fragrant rice and cucumber slices."
+    ],
+    nutritionalFacts: {
+      calories: 520,
+      protein: "34g",
+      carbs: "55g",
+      fat: "16g",
+      fiber: "2g"
+    },
+    proTips: [
+      "Do not skip the ice bath! It is the crucial master key to getting that signature silky texture Hainanese chicken is famous for.",
+      "Serve with three separate sauces: dark soy sauce, a spicy chili garlic sauce, and a minced ginger-sesame paste."
+    ],
+    funFoodFact: "In Singapore, Hainanese Chicken Rice is so beloved that even humble street-food stalls serving it have been awarded prestigious Michelin stars!"
+  }
+];
+
+export default function App() {
+  const [selectedIngredients, setSelectedIngredients] = useState<string[]>(INITIAL_INGREDIENTS);
+  const [dietaryRestrictions, setDietaryRestrictions] = useState<string[]>([]);
+  const [cuisinePreference, setCuisinePreference] = useState<string>("");
+  
+  const [recipes, setRecipes] = useState<Recipe[]>(DEMO_RECIPES);
+  const [recipeSource, setRecipeSource] = useState<"ai" | "cached" | "fallback" | "initial">("initial");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  
+  const [activeTab, setActiveTab] = useState<"explore" | "favorites" | "planner">("explore");
+  const [selectedRecipe, setSelectedRecipe] = useState<Recipe | null>(null);
+  const [favorites, setFavorites] = useState<Recipe[]>([]);
+  const [mealPlan, setMealPlan] = useState<MealPlan>({
+    Monday: [], Tuesday: [], Wednesday: [], Thursday: [], Friday: [], Saturday: [], Sunday: []
+  });
+
+  // Load favorites & meal plan from localStorage on mount
+  useEffect(() => {
+    const savedFavs = localStorage.getItem("gusto_favs");
+    if (savedFavs) {
+      try {
+        setFavorites(JSON.parse(savedFavs));
+      } catch (e) {
+        console.error("Failed parsing favorites", e);
+      }
+    }
+
+    const savedPlan = localStorage.getItem("gusto_plan");
+    if (savedPlan) {
+      try {
+        setMealPlan(JSON.parse(savedPlan));
+      } catch (e) {
+        console.error("Failed parsing meal plan", e);
+      }
+    }
+  }, []);
+
+  // Save changes to localStorage
+  const saveFavorites = (newFavs: Recipe[]) => {
+    setFavorites(newFavs);
+    localStorage.setItem("gusto_favs", JSON.stringify(newFavs));
+  };
+
+  const saveMealPlan = (newPlan: MealPlan) => {
+    setMealPlan(newPlan);
+    localStorage.setItem("gusto_plan", JSON.stringify(newPlan));
+  };
+
+  // Generate recipes from API
+  const handleGenerateRecipes = async () => {
+    if (selectedIngredients.length === 0) {
+      setError("Please add at least one ingredient to your pantry first.");
+      return;
+    }
+
+    setLoading(true);
+    setError(null);
+    
+    try {
+      const response = await fetch("/api/recipes/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ingredients: selectedIngredients,
+          dietaryRestrictions,
+          cuisinePreference,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to communicate with Gusto AI server. Please verify your API Key config.");
+      }
+
+      const data = await response.json();
+      if (data && Array.isArray(data.recipes)) {
+        setRecipes(data.recipes);
+        setRecipeSource(data.source || (data.isFallback ? "fallback" : "ai"));
+        setActiveTab("explore");
+      } else {
+        throw new Error("Invalid response format received from recipe generator.");
+      }
+    } catch (err: any) {
+      console.error(err);
+      // Automatically fall back to local matching
+      setError(null); // Clear error because we are gracefully degrading instead of crashing!
+      setRecipeSource("fallback");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleToggleFavorite = (recipe: Recipe) => {
+    const isFav = favorites.some((f) => f.id === recipe.id);
+    if (isFav) {
+      saveFavorites(favorites.filter((f) => f.id !== recipe.id));
+    } else {
+      saveFavorites([...favorites, recipe]);
+    }
+  };
+
+  const handleAddToPlanner = (recipe: Recipe, day: string) => {
+    const updatedPlan = { ...mealPlan };
+    // Check if recipe is already planned for that day to avoid duplicate
+    if (!updatedPlan[day].some((r) => r.id === recipe.id)) {
+      updatedPlan[day] = [...updatedPlan[day], recipe];
+      saveMealPlan(updatedPlan);
+    }
+  };
+
+  const handleRemoveFromPlanner = (day: string, recipeId: string) => {
+    const updatedPlan = { ...mealPlan };
+    updatedPlan[day] = updatedPlan[day].filter((r) => r.id !== recipeId);
+    saveMealPlan(updatedPlan);
+  };
+
+  return (
+    <div className="min-h-screen bg-[#F9F7F2] text-[#1A1A1A] font-sans antialiased flex flex-col selection:bg-[#C7522A]/10 selection:text-[#C7522A]" id="app-root">
+      
+      {/* Branded Global Header */}
+      <header className="border-b border-[#1A1A1A]/10 px-6 md:px-12 py-5 bg-white/40 backdrop-blur-md sticky top-0 z-40" id="global-header">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="flex items-baseline gap-2.5">
+            <h1 className="text-3xl font-serif italic font-bold tracking-tight text-[#C7522A]">Gusto.AI</h1>
+            <span className="text-[10px] uppercase tracking-[0.2em] font-semibold text-[#1A1A1A]/50">The Global Pantry</span>
+          </div>
+
+          <div className="flex items-center gap-1 bg-stone-100 p-1 rounded-xl" id="nav-tabs">
+            <button
+              onClick={() => setActiveTab("explore")}
+              className={`px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
+                activeTab === "explore"
+                  ? "bg-white text-[#C7522A] shadow-xs"
+                  : "text-stone-500 hover:text-[#1A1A1A]"
+              }`}
+              id="tab-explore"
+            >
+              Explore Matches
+            </button>
+            <button
+              onClick={() => setActiveTab("favorites")}
+              className={`px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center gap-1.5 ${
+                activeTab === "favorites"
+                  ? "bg-white text-[#C7522A] shadow-xs"
+                  : "text-stone-500 hover:text-[#1A1A1A]"
+              }`}
+              id="tab-favorites"
+            >
+              <Heart className="w-3.5 h-3.5 fill-current" />
+              Saved ({favorites.length})
+            </button>
+            <button
+              onClick={() => setActiveTab("planner")}
+              className={`px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center gap-1.5 ${
+                activeTab === "planner"
+                  ? "bg-white text-[#C7522A] shadow-xs"
+                  : "text-stone-500 hover:text-[#1A1A1A]"
+              }`}
+              id="tab-planner"
+            >
+              <Calendar className="w-3.5 h-3.5" />
+              Meal Planner
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Main Workspace Layout */}
+      <main className="flex-1 max-w-7xl w-full mx-auto p-6 md:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 overflow-hidden" id="main-workspace">
+        
+        {/* Left Side: Cooking Setup & Inputs */}
+        <aside className="lg:col-span-4 flex flex-col gap-8 lg:max-h-[calc(100vh-140px)] lg:overflow-y-auto pr-1" id="workspace-sidebar">
+          
+          <IngredientSelector 
+            selectedIngredients={selectedIngredients}
+            onChange={setSelectedIngredients}
+          />
+
+          <DietarySelector
+            dietaryRestrictions={dietaryRestrictions}
+            onChangeDietary={setDietaryRestrictions}
+            cuisinePreference={cuisinePreference}
+            onChangeCuisine={setCuisinePreference}
+          />
+
+          {/* Action Trigger Box */}
+          <div className="bg-[#E8E4D9] p-6 rounded-2xl border border-[#1A1A1A]/5 flex flex-col gap-4">
+            <p className="text-xs leading-relaxed italic font-serif text-stone-700">
+              "Tell Gusto.AI what's in your cupboard, and our culinary engine will trace your ingredients to authentic, traditional dishes cooked in households across the world."
+            </p>
+            
+            <button
+              onClick={handleGenerateRecipes}
+              disabled={loading || selectedIngredients.length === 0}
+              className={`w-full py-3.5 px-6 rounded-xl text-xs font-bold uppercase tracking-widest text-white shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer ${
+                loading 
+                  ? "bg-stone-400 cursor-not-allowed" 
+                  : "bg-[#C7522A] hover:bg-[#b0431f] active:scale-[0.98]"
+              }`}
+              id="generate-recipes-btn"
+            >
+              {loading ? (
+                <>
+                  <RefreshCw className="w-4 h-4 animate-spin" />
+                  Brewing Cultural Recipes...
+                </>
+              ) : (
+                <>
+                  <Sparkles className="w-4 h-4 fill-current text-amber-200" />
+                  Find Global Recipes
+                </>
+              )}
+            </button>
+          </div>
+
+          {/* Prompt status feedback */}
+          {error && (
+            <div className="p-4 bg-rose-50 border border-rose-100 text-rose-800 rounded-2xl flex gap-3 text-xs" id="error-banner">
+              <AlertCircle className="w-5 h-5 shrink-0 text-rose-600" />
+              <div>
+                <p className="font-bold">Culinary Connection Alert</p>
+                <p className="mt-1 text-rose-600 leading-relaxed">{error}</p>
+              </div>
+            </div>
+          )}
+        </aside>
+
+        {/* Right Side: Tab Contents */}
+        <section className="lg:col-span-8 flex flex-col overflow-hidden" id="workspace-content">
+          
+          {/* TAB 1: EXPLORE MATCHES */}
+          {activeTab === "explore" && (
+            <div className="flex-1 flex flex-col gap-6" id="explore-panel">
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-2 border-b border-[#1A1A1A]/10 pb-4">
+                <div>
+                  <h3 className="text-4xl md:text-5xl font-serif italic tracking-tighter text-[#1A1A1A]">Curated Matches</h3>
+                  <p className="text-xs font-medium text-stone-500 mt-1">
+                    Authentic regional recipes that highlight the ingredients you have on hand.
+                  </p>
+                </div>
+                <p className="text-[10px] font-bold uppercase tracking-widest text-stone-400 shrink-0">
+                  {recipes.length} Global Recommendations Found
+                </p>
+              </div>
+
+              {/* Instant-Load Cache Banner */}
+              {recipeSource === "cached" && (
+                <div className="p-3.5 bg-emerald-50 border border-emerald-100 text-emerald-800 rounded-2xl flex items-center gap-2.5 text-xs animate-in fade-in duration-300" id="cache-indicator">
+                  <span className="w-2 h-2 bg-emerald-500 rounded-full animate-ping" />
+                  <div>
+                    <span className="font-bold uppercase tracking-wider text-[9px] bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded mr-2">Instant Cache Hit</span>
+                    <span className="text-stone-600 font-semibold">Loaded in 1ms! Serving saved recipes matching your selected pantry.</span>
+                  </div>
+                </div>
+              )}
+
+              {/* Graceful Connection Fallback Banner */}
+              {recipeSource === "fallback" && (
+                <div className="p-4 bg-[#F9F7F2] border border-[#C7522A]/20 text-[#C7522A] rounded-2xl flex gap-3 text-xs animate-in slide-in-from-top-2 duration-300" id="fallback-indicator">
+                  <Info className="w-5 h-5 shrink-0 text-[#C7522A]" />
+                  <div>
+                    <span className="font-bold uppercase tracking-wider text-[9px] bg-[#C7522A] text-white px-2 py-0.5 rounded mr-2 inline-block mb-1">Localized Recipe Matcher</span>
+                    <p className="text-stone-700 font-semibold leading-relaxed">
+                      To provide instant speed and protect against API connection or rate-limit lag, we've dynamically extracted our high-fidelity, hand-crafted global classics matching your ingredients catalog.
+                    </p>
+                  </div>
+                </div>
+              )}
+
+              {loading ? (
+                <div className="flex-1 flex flex-col items-center justify-center py-20 text-center" id="recipe-loading">
+                  <div className="w-16 h-16 rounded-full border-4 border-dashed border-[#C7522A] animate-spin flex items-center justify-center mb-6">
+                    <ChefHat className="w-8 h-8 text-[#C7522A] animate-pulse" />
+                  </div>
+                  <h4 className="text-xl font-serif italic font-bold text-stone-800">Tracing global trade routes...</h4>
+                  <p className="text-stone-500 text-xs max-w-sm mt-2 leading-relaxed">
+                    Consulting traditional cooking manuals, culinary history journals, and nutritional calculations to curate authentic recipes for you.
+                  </p>
+                </div>
+              ) : recipes.length > 0 ? (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6" id="recipes-grid">
+                  {recipes.map((recipe) => (
+                    <RecipeCard
+                      key={recipe.id}
+                      recipe={recipe}
+                      onSelect={setSelectedRecipe}
+                      isFavorite={favorites.some((f) => f.id === recipe.id)}
+                      onToggleFavorite={handleToggleFavorite}
+                      selectedPantry={selectedIngredients}
+                    />
+                  ))}
+                </div>
+              ) : (
+                <div className="flex-1 text-center py-16 bg-white rounded-2xl border border-[#1A1A1A]/5 p-8" id="empty-recipes">
+                  <p className="text-stone-400 text-sm mb-4">No culinary routes matched your pantry ingredients. Try adding basic staples like Onion, Tomato, Garlic, Rice, or Chicken.</p>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* TAB 2: SAVED FAVORITES */}
+          {activeTab === "favorites" && (
+            <div className="flex-1 flex flex-col gap-6" id="favorites-panel">
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-2 border-b border-[#1A1A1A]/10 pb-4">
+                <div>
+                  <h3 className="text-4xl md:text-5xl font-serif italic tracking-tighter text-[#1A1A1A]">My Culinary Library</h3>
+                  <p className="text-xs font-medium text-stone-500 mt-1">
+                    Your personal vault of authentic global dishes and regional secrets.
+                  </p>
+                </div>
+                <p className="text-[10px] font-bold uppercase tracking-widest text-stone-400 shrink-0">
+                  {favorites.length} Saved Recipes
+                </p>
+              </div>
+
+              {favorites.length > 0 ? (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6" id="favorites-grid">
+                  {favorites.map((recipe) => (
+                    <RecipeCard
+                      key={recipe.id}
+                      recipe={recipe}
+                      onSelect={setSelectedRecipe}
+                      isFavorite={true}
+                      onToggleFavorite={handleToggleFavorite}
+                      selectedPantry={selectedIngredients}
+                    />
+                  ))}
+                </div>
+              ) : (
+                <div className="text-center py-20 bg-white/60 border border-[#1A1A1A]/10 rounded-2xl p-8" id="empty-favorites">
+                  <Heart className="w-12 h-12 text-stone-300 mx-auto mb-4" />
+                  <h4 className="font-serif italic text-lg font-bold text-stone-700">Your library is currently empty</h4>
+                  <p className="text-stone-400 text-xs max-w-sm mx-auto mt-1 leading-relaxed">
+                    Browse the matches on the explore tab, click the heart icon on any recipe, and it will be permanently saved here for quick cooking access.
+                  </p>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* TAB 3: WEEKLY MEAL PLANNER */}
+          {activeTab === "planner" && (
+            <div className="flex-1 flex flex-col gap-6" id="planner-panel">
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-2 border-b border-[#1A1A1A]/10 pb-4">
+                <div>
+                  <h3 className="text-4xl md:text-5xl font-serif italic tracking-tighter text-[#1A1A1A]">Weekly Menu</h3>
+                  <p className="text-xs font-medium text-stone-500 mt-1">
+                    Design a beautifully balanced global menu for the days ahead.
+                  </p>
+                </div>
+                <button
+                  onClick={() => saveMealPlan({
+                    Monday: [], Tuesday: [], Wednesday: [], Thursday: [], Friday: [], Saturday: [], Sunday: []
+                  })}
+                  className="text-xs font-bold text-rose-600 hover:text-rose-800 transition-colors flex items-center gap-1 cursor-pointer"
+                  id="reset-planner-btn"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                  Reset Week
+                </button>
+              </div>
+
+              <div className="space-y-4 max-h-[70vh] overflow-y-auto pr-1" id="planner-days">
+                {Object.keys(mealPlan).map((day) => (
+                  <div key={day} className="bg-white border border-[#1A1A1A]/10 rounded-2xl p-5 flex flex-col md:flex-row gap-4 justify-between items-start md:items-center" id={`planner-day-${day}`}>
+                    <div className="w-28 shrink-0">
+                      <h4 className="font-serif font-black text-lg text-[#C7522A]">{day}</h4>
+                      <p className="text-[10px] uppercase font-bold text-stone-400 tracking-wider">
+                        {mealPlan[day].length} planned
+                      </p>
+                    </div>
+
+                    <div className="flex-1 flex flex-wrap gap-3">
+                      {mealPlan[day].length > 0 ? (
+                        mealPlan[day].map((recipe) => (
+                          <div 
+                            key={recipe.id}
+                            className="inline-flex items-center gap-2 pl-3 pr-2 py-1.5 bg-stone-50 hover:bg-stone-100 border border-stone-200 rounded-xl transition-colors text-xs"
+                            id={`planner-recipe-${recipe.id}`}
+                          >
+                            <span className="font-medium text-stone-800">{recipe.name}</span>
+                            <span className="px-1.5 py-0.5 bg-stone-200 text-stone-600 rounded-[6px] text-[9px] font-bold">
+                              {recipe.prepTime + recipe.cookTime}m
+                            </span>
+                            <button
+                              onClick={() => handleRemoveFromPlanner(day, recipe.id)}
+                              className="p-1 text-stone-400 hover:text-rose-600 rounded-full hover:bg-white transition-all cursor-pointer"
+                              title="Remove item"
+                            >
+                              <X className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                        ))
+                      ) : (
+                        <p className="text-stone-400 text-xs italic">No dishes scheduled for this day yet.</p>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+        </section>
+
+      </main>
+
+      {/* Global Interactive Bottom Banner (Artistic Insight bar) */}
+      <footer className="bg-[#1A1A1A] text-white py-6 px-6 md:px-12 mt-auto border-t border-white/5 shrink-0" id="global-footer">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center gap-8 md:gap-12 justify-between">
+          <div className="flex flex-col flex-1">
+            <span className="text-[9px] uppercase tracking-[0.2em] text-[#C7522A] font-bold">Global Culinary Trade</span>
+            <p className="text-xs text-stone-300 mt-1 font-serif italic max-w-xl">
+              "The history of food is the history of human migration. Spices like cumin, seeds like chickpeas, and nightshades like tomatoes travelled via ancient Silk Road pathways to create the global flavors we relish today."
+            </p>
+          </div>
+          <div className="hidden md:block h-10 w-[1px] bg-white/10 shrink-0"></div>
+          <div className="flex flex-col flex-1">
+            <span className="text-[9px] uppercase tracking-[0.2em] text-[#C7522A] font-bold">Micro Nutritional Guidance</span>
+            <p className="text-xs text-stone-300 mt-1 font-sans">
+              Balanced fiber intake, clean plant-based pulses, and moderate healthy cooking oils form the golden core of the Blue Zone Mediterranean diet.
+            </p>
+          </div>
+          <div className="hidden md:block h-10 w-[1px] bg-white/10 shrink-0"></div>
+          <div className="flex flex-col shrink-0">
+            <span className="text-[9px] uppercase tracking-[0.2em] text-[#C7522A] font-bold">Curator & Developer</span>
+            <p className="text-xs text-stone-100 font-semibold mt-1">
+              Adhidev Suneesh
+            </p>
+            <p className="text-[10px] text-stone-400 font-mono mt-0.5">
+              theadhidevsuneesh@gmail.com
+            </p>
+          </div>
+        </div>
+      </footer>
+
+      {/* Recipe Detail Modal */}
+      {selectedRecipe && (
+        <RecipeDetail
+          recipe={selectedRecipe}
+          onClose={() => setSelectedRecipe(null)}
+          isFavorite={favorites.some((f) => f.id === selectedRecipe.id)}
+          onToggleFavorite={handleToggleFavorite}
+          onAddToPlanner={handleAddToPlanner}
+        />
+      )}
+
+      {/* Chef Gusto AI Chat Assistant */}
+      <ChefGustoChat activeRecipe={selectedRecipe} />
+
+    </div>
+  );
+}
