@@ -35,3 +35,9 @@ export interface Recipe {
 export interface MealPlan {
   [day: string]: Recipe[];
 }
+
+export interface GlobalDish {
+  name: string;
+  origin: string;
+  description: string;
+}

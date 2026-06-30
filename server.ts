@@ -335,8 +335,832 @@ const FALLBACK_DATABASE = [
       "Feel free to add any leftover veggies you have in the drawer—bell peppers, zucchini, or spinach work beautifully!"
     ],
     funFoodFact: "Tofu was invented during the Han Dynasty in China. Legend credits Prince Liu An of Huainan with its creation around 164 BC."
+  },
+  {
+    id: "beef-stroganoff",
+    name: "Classic Beef Stroganoff",
+    originalName: "Бефстроганов",
+    originCountry: "Russia",
+    originRegion: "Siberia",
+    cultureAndHistory: "Named after the highly influential Stroganov family of 19th-century Tsarist Russia, this legendary dish is a wonderful synthesis of classic French cooking (sautéing meat and pan sauces) with traditional Russian sour cream (Smetana).",
+    description: "Tender, thin strips of seared beef cooked with caramelized mushrooms and onions in a rich, velvety, sour cream-infused reduction.",
+    prepTime: 15,
+    cookTime: 15,
+    difficulty: "Medium",
+    servings: 3,
+    matchedIngredients: ["Beef", "Mushroom", "Onion", "Garlic"],
+    extraIngredients: [
+      { name: "Sour Cream or Heavy Cream", amount: "1/2 cup", isPantryStaple: false },
+      { name: "Butter", amount: "2 tbsp", isPantryStaple: true },
+      { name: "Beef Broth", amount: "1/2 cup", isPantryStaple: true },
+      { name: "Egg Noodles or Pasta", amount: "250g", isPantryStaple: false }
+    ],
+    instructions: [
+      "Slice the beef into thin, bite-sized strips and pat dry. Season generously with salt and black pepper.",
+      "Melt butter in a wide skillet over high heat. Sear beef strips rapidly for 1-2 minutes until beautifully browned. Remove beef and set aside.",
+      "In the same hot pan, add sliced mushrooms and onions. Sauté for 6 minutes until sweet, soft, and browned.",
+      "Stir in minced garlic, beef broth, and let simmer for 2 minutes to deglaze the pan.",
+      "Reduce heat to low, stir in the sour cream, return seared beef, and toss gently until the sauce is velvety and hot (do not boil sour cream). Serve over hot egg noodles."
+    ],
+    nutritionalFacts: {
+      calories: 490,
+      protein: "35g",
+      carbs: "28g",
+      fat: "25g",
+      fiber: "2g"
+    },
+    proTips: [
+      "For ultimate tenderness, slice your beef against the grain so the muscle fibers are short and easy to chew.",
+      "Always stir sour cream in at the very end on low heat to prevent the cream from splitting or curdling."
+    ],
+    funFoodFact: "The first recipe for Stroganoff was published in Elena Molokhovets' famous Russian cookbook 'A Gift to Young Housewives' in 1871, which was the absolute bible of imperial Russian cuisine."
+  },
+  {
+    id: "creamy-mushroom-pasta",
+    name: "Creamy Garlic Mushroom Pasta",
+    originalName: "Pasta ai Funghi",
+    originCountry: "Italy",
+    originRegion: "Tuscany",
+    cultureAndHistory: "Hailing from the wooded hills of Tuscany, this rustic pasta dish celebrates wild or cultivated mushrooms simmered with freshly harvested garlic and sweet dairy cream, demonstrating the comfort of rustic Italian mountain cooking.",
+    description: "Comforting pasta tossed in a luxurious, creamy garlic-parmesan sauce loaded with earthy sautéed mushrooms.",
+    prepTime: 10,
+    cookTime: 15,
+    difficulty: "Easy",
+    servings: 2,
+    matchedIngredients: ["Pasta", "Mushroom", "Garlic", "Heavy Cream"],
+    extraIngredients: [
+      { name: "Butter", amount: "2 tbsp", isPantryStaple: true },
+      { name: "Parmesan Cheese", amount: "1/3 cup, grated", isPantryStaple: false },
+      { name: "Olive Oil", amount: "1 tbsp", isPantryStaple: true },
+      { name: "Fresh Parsley", amount: "2 tbsp, chopped", isPantryStaple: false }
+    ],
+    instructions: [
+      "Boil your pasta in a large pot of heavily salted water until perfectly al dente.",
+      "Meanwhile, heat oil and butter in a skillet over medium heat. Add sliced mushrooms and sauté for 6-8 minutes until golden-brown and crisp.",
+      "Add minced garlic and sauté for 1 minute until highly fragrant.",
+      "Pour in the heavy cream and let it simmer gently for 3-4 minutes to thicken.",
+      "Drain pasta, toss directly into the skillet with grated parmesan, chopped parsley, and a splash of reserved pasta water to form a velvety emulsion."
+    ],
+    nutritionalFacts: {
+      calories: 540,
+      protein: "14g",
+      carbs: "62g",
+      fat: "24g",
+      fiber: "3g"
+    },
+    proTips: [
+      "Do not wash mushrooms in water! They act like sponges and will absorb water, preventing them from browning. Instead, wipe clean with a damp paper towel.",
+      "Use a blend of different mushrooms (shiitake, cremini, oyster) for a much richer, deeper umami profile."
+    ],
+    funFoodFact: "In Italy, searching for wild porcini mushrooms in autumn is a highly competitive, secret local sport, with families guarding their secret forest coordinates for generations!"
+  },
+  {
+    id: "coconut-shrimp-curry",
+    name: "Thai Coconut Shrimp Curry",
+    originalName: "แกงเขียวหวานกุ้ง",
+    originCountry: "Thailand",
+    originRegion: "Phuket",
+    cultureAndHistory: "Combining the sweet, rich creaminess of coastal Thai coconut milk with fiery chilies and aromatic ginger/galangal, this coastal Thai classic represents the delicate balance of sweet, spicy, salty, and sour that defines Thai gastronomy.",
+    description: "Plump, tender shrimp simmered in a fragrant, mildly spiced coconut milk broth infused with ginger, garlic, and fresh lime.",
+    prepTime: 10,
+    cookTime: 12,
+    difficulty: "Medium",
+    servings: 3,
+    matchedIngredients: ["Shrimp", "Coconut Milk", "Ginger", "Chili", "Garlic"],
+    extraIngredients: [
+      { name: "Lime juice", amount: "2 tbsp", isPantryStaple: true },
+      { name: "Brown Sugar", amount: "1 tsp", isPantryStaple: true },
+      { name: "Soy Sauce or Fish Sauce", amount: "1 tbsp", isPantryStaple: true },
+      { name: "Rice", amount: "2 cups, cooked", isPantryStaple: false }
+    ],
+    instructions: [
+      "Sauté grated ginger, minced garlic, and sliced red chilies in a splash of oil until highly fragrant (approx. 2 mins).",
+      "Pour in the rich coconut milk, soy/fish sauce, and brown sugar. Bring to a gentle, bubbling simmer for 5 minutes.",
+      "Add the raw peeled shrimp and cook for 3-4 minutes until they turn pink, plump, and perfectly opaque.",
+      "Turn off the heat, squeeze in fresh lime juice, and stir well.",
+      "Serve warm over hot, steaming bowls of jasmine rice."
+    ],
+    nutritionalFacts: {
+      calories: 360,
+      protein: "22g",
+      carbs: "14g",
+      fat: "26g",
+      fiber: "1g"
+    },
+    proTips: [
+      "Shrimp cooks incredibly fast! Avoid simmering them for more than 4 minutes, otherwise they will become tough and rubbery.",
+      "Add fresh basil leaves or chopped cilantro at the very end for an extra burst of herbal freshness."
+    ],
+    funFoodFact: "In Thailand, coconut milk is traditionally pressed by hand from freshly grated mature coconuts, utilizing a sweet water extraction method that yields the rich 'head' cream and thin 'tail' milk."
+  },
+  {
+    id: "salmon-lemon-glaze",
+    name: "Seared Salmon with Lemon-Herb Glaze",
+    originalName: "Laks med Sitronsaus",
+    originCountry: "Norway",
+    originRegion: "Oslofjord",
+    cultureAndHistory: "Norway's cold, pristine fjords produce some of the finest salmon in the world. This Scandinavian classic highlights the fish's natural, rich oils balanced by a simple, elegant glaze of fresh lemon and sweet melted butter.",
+    description: "Perfectly pan-seared salmon fillets with crispy skin, finished in a bright, sweet lemon-butter pan glaze.",
+    prepTime: 10,
+    cookTime: 10,
+    difficulty: "Medium",
+    servings: 2,
+    matchedIngredients: ["Salmon", "Lemon", "Garlic", "Butter"],
+    extraIngredients: [
+      { name: "Olive Oil", amount: "1 tbsp", isPantryStaple: true },
+      { name: "Black Pepper & Salt", amount: "1/2 tsp each", isPantryStaple: true },
+      { name: "Fresh Dill or Parsley", amount: "2 tbsp, chopped", isPantryStaple: false }
+    ],
+    instructions: [
+      "Pat salmon fillets completely dry with paper towels and season both sides with salt and black pepper.",
+      "Heat olive oil and 1 tbsp butter in a skillet over medium-high heat.",
+      "Place salmon skin-side down in the pan. Press down gently with a spatula for 10 seconds to prevent curling. Sear for 4-5 minutes until skin is crispy.",
+      "Flip and sear for 3 minutes. Add minced garlic and the remaining butter. Squeeze fresh lemon juice directly into the pan.",
+      "Spoon the melted lemon-butter sauce over the salmon for 1 minute, garnish with fresh dill, and serve immediately."
+    ],
+    nutritionalFacts: {
+      calories: 410,
+      protein: "34g",
+      carbs: "2g",
+      fat: "29g",
+      fiber: "0g"
+    },
+    proTips: [
+      "Always start searing skin-side down! This protects the delicate flesh from direct heat, rendering out fat to produce a thin, crispy skin.",
+      "Do not overcook salmon; it is best enjoyed when the center remains slightly pink, soft, and moist."
+    ],
+    funFoodFact: "Norway revolutionized global seafood culture in the 1980s by introducing raw salmon to Japanese sushi masters, which is now the single most popular sushi topping in the world!"
+  },
+  {
+    id: "french-toast",
+    name: "Classic Parisian French Toast",
+    originalName: "Pain Perdu",
+    originCountry: "France",
+    originRegion: "Paris",
+    cultureAndHistory: "Translating literally to 'lost bread', this magnificent breakfast staple was invented by historical French cooks as a clever way to resurrect stale, dry bread that would otherwise be discarded, bathing it in sweet custard before frying.",
+    description: "Thick, golden slices of bread soaked in a rich vanilla custard, pan-fried in butter, and drizzled with sweet honey.",
+    prepTime: 5,
+    cookTime: 8,
+    difficulty: "Easy",
+    servings: 2,
+    matchedIngredients: ["Bread", "Eggs", "Milk", "Honey"],
+    extraIngredients: [
+      { name: "Butter", amount: "2 tbsp", isPantryStaple: true },
+      { name: "Cinnamon", amount: "1/2 tsp", isPantryStaple: true },
+      { name: "Vanilla Extract", amount: "1 tsp", isPantryStaple: false }
+    ],
+    instructions: [
+      "In a shallow bowl, whisk together the eggs, milk, cinnamon, and vanilla extract until smooth.",
+      "Place bread slices into the egg mixture, letting them soak for 30 seconds on each side to absorb the custard.",
+      "Melt butter in a skillet over medium heat until bubbling.",
+      "Fry the soaked bread slices for 3-4 minutes per side until golden brown and slightly puffed.",
+      "Serve hot, dusted with cinnamon and finished with a rich drizzle of honey."
+    ],
+    nutritionalFacts: {
+      calories: 340,
+      protein: "12g",
+      carbs: "45g",
+      fat: "12g",
+      fiber: "2g"
+    },
+    proTips: [
+      "Slightly stale, dry, or thick-cut bread works infinitely better than fresh soft bread, as it acts like a firm sponge without breaking apart.",
+      "Add a tiny pinch of salt to the custard mixture to highlight the sweet notes of the honey and cinnamon."
+    ],
+    funFoodFact: "The oldest known recipe for French toast is actually Roman, appearing in the 5th-century cooking compilation 'Apicius', where bread was soaked in milk and honey and fried."
+  },
+  {
+    id: "spanish-tortilla",
+    name: "Spanish Potato Tortilla",
+    originalName: "Tortilla de Patatas",
+    originCountry: "Spain",
+    originRegion: "Andalusia",
+    cultureAndHistory: "The absolute crown jewel of Spanish tapas bars. This humble, majestic skillet pie blends sliced potatoes and onions slow-cooked in olive oil, then bound together with whisked eggs into a thick, juicy omelette cake.",
+    description: "An authentic, thick Spanish omelette packed with tender, olive-oil poached potatoes and caramelized onions.",
+    prepTime: 15,
+    cookTime: 20,
+    difficulty: "Medium",
+    servings: 4,
+    matchedIngredients: ["Potato", "Onion", "Eggs"],
+    extraIngredients: [
+      { name: "Olive Oil", amount: "1/2 cup (for poaching)", isPantryStaple: true },
+      { name: "Sea Salt", amount: "1 tsp", isPantryStaple: true }
+    ],
+    instructions: [
+      "Peel potatoes and slice them into thin, uniform rounds. Finely slice the onion.",
+      "Heat olive oil in a skillet. Cook potatoes and onions on medium-low heat, poaching them slowly until sweet and tender (approx. 12 mins). Do not brown them.",
+      "Drain potatoes and onions, reserving the aromatic olive oil for later. Season them with salt.",
+      "Whisk eggs in a large bowl. Fold in the warm poached potatoes and onions, letting them sit for 5 minutes to absorb the eggs.",
+      "Heat 2 tbsp of reserved oil in a clean non-stick pan over medium heat. Pour in the egg mixture. Cook for 5 minutes, then use a flat plate to carefully flip the tortilla over and slide it back in to cook the other side for 3 minutes until set. Serve warm or room temperature."
+    ],
+    nutritionalFacts: {
+      calories: 270,
+      protein: "11g",
+      carbs: "22g",
+      fat: "15g",
+      fiber: "3g"
+    },
+    proTips: [
+      "Letting the cooked potatoes sit inside the whisked eggs before cooking is the secret key to achieving that signature, melt-in-the-mouth, juicy texture.",
+      "Flip the tortilla with confidence! Place a flat plate firmly over the skillet, invert quickly in one smooth movement, and gently slide it back."
+    ],
+    funFoodFact: "In Spain, there is a legendary, friendly nationwide culinary debate between 'Sinvillistas' (who believe tortilla should NEVER contain onions) and 'Concebollistas' (who demand onions for sweetness)!"
+  },
+  {
+    id: "spinach-chickpea-curry",
+    name: "Creamy Spinach & Chickpea Curry",
+    originalName: "Chana Saag",
+    originCountry: "India",
+    originRegion: "Kerala",
+    cultureAndHistory: "An exquisite Southern Indian vegetarian masterpiece. This dish blends nutritious baby spinach with chickpeas, slow-cooked in sweet coconut milk and a roasted paste of garlic, onions, and warming ginger.",
+    description: "A nourishing, mildly spiced curry cooked in rich coconut milk with tender chickpeas and wilted baby spinach.",
+    prepTime: 10,
+    cookTime: 15,
+    difficulty: "Easy",
+    servings: 3,
+    matchedIngredients: ["Chickpeas", "Spinach", "Coconut Milk", "Garlic", "Onion"],
+    extraIngredients: [
+      { name: "Ginger", amount: "1 tsp, grated", isPantryStaple: false },
+      { name: "Garam Masala & Turmeric", amount: "1 tsp each", isPantryStaple: true },
+      { name: "Cooking Oil", amount: "2 tbsp", isPantryStaple: true }
+    ],
+    instructions: [
+      "Heat cooking oil in a pan and sauté chopped onions, minced garlic, and grated ginger until golden.",
+      "Add garam masala and turmeric, stirring for 1 minute until highly fragrant.",
+      "Add drained chickpeas and pour in the rich coconut milk. Bring to a gentle simmer for 8 minutes.",
+      "Add fresh spinach leaves. Cover the pan and let steam for 2 minutes, then stir until the spinach is fully wilted and dark green.",
+      "Season with salt to taste and serve with rice or warm flatbread."
+    ],
+    nutritionalFacts: {
+      calories: 310,
+      protein: "11g",
+      carbs: "34g",
+      fat: "16g",
+      fiber: "8g"
+    },
+    proTips: [
+      "Wilt the spinach quickly under a closed lid to retain its vibrant, beautiful green color and fresh iron-rich nutrients.",
+      "For a velvety texture, blend a small cup of the chickpea-coconut mixture and stir it back into the curry."
+    ],
+    funFoodFact: "In Southern India, coconut trees are referred to as 'Kalpavriksha', meaning the 'heavenly tree that provides all necessities of life', since every single part of the tree is utilized."
+  },
+  {
+    id: "bircher-muesli",
+    name: "Swiss Bircher Muesli",
+    originalName: "Birchermüesli",
+    originCountry: "Switzerland",
+    originRegion: "Zurich",
+    cultureAndHistory: "Developed around 1900 by the visionary Swiss physician Maximilian Bircher-Benner for patients in his sanitarium, this dish completely revolutionized global breakfasts by championing raw, raw-food nutrition including oats and fresh fruit.",
+    description: "A refreshing, wholesome Swiss cold oat bowl soaked in milk and yogurt with honey and fresh lemon juice.",
+    prepTime: 10,
+    cookTime: 0,
+    difficulty: "Easy",
+    servings: 2,
+    matchedIngredients: ["Oats", "Milk", "Yogurt", "Honey", "Lemon"],
+    extraIngredients: [
+      { name: "Apple", amount: "1 grated", isPantryStaple: false },
+      { name: "Cinnamon", amount: "1/4 tsp", isPantryStaple: true },
+      { name: "Walnuts or Almonds", amount: "2 tbsp, chopped", isPantryStaple: false }
+    ],
+    instructions: [
+      "In a medium bowl, combine rolled oats, milk, yogurt, honey, and a pinch of cinnamon.",
+      "Grate a fresh apple (including the skin!) directly into the bowl. Squeeze in fresh lemon juice immediately to prevent browning.",
+      "Stir everything together thoroughly.",
+      "Cover and place in the refrigerator for at least 2 hours (or overnight) to allow the oats to soften and absorb the sweet custard.",
+      "Garnish with chopped walnuts and enjoy chilled."
+    ],
+    nutritionalFacts: {
+      calories: 320,
+      protein: "12g",
+      carbs: "52g",
+      fat: "8g",
+      fiber: "6g"
+    },
+    proTips: [
+      "Grating the apple directly into the mix provides a gorgeous rustic sweetness and structure, while lemon juice keeps it bright and fresh.",
+      "You can add any seasonal fresh berries or a spoonful of chia seeds to customize this Swiss health classic."
+    ],
+    funFoodFact: "In Switzerland, Birchermüesli is so deeply woven into national culture that it is eaten not just for breakfast, but frequently as a light, cooling evening supper!"
   }
 ];
+
+// Map common ingredient names to standardized culinary categories
+function getIngredientCategory(ing: string): string {
+  const name = ing.toLowerCase();
+  if (["chicken", "beef", "pork", "steak", "turkey", "bacon", "lamb", "duck", "meat"].some(k => name.includes(k))) return "meat";
+  if (["salmon", "shrimp", "tuna", "fish", "prawn", "crab", "lobster", "cod", "seafood"].some(k => name.includes(k))) return "seafood";
+  if (["tofu", "tempeh", "seitan"].some(k => name.includes(k))) return "tofu";
+  if (["egg", "eggs"].some(k => name.includes(k))) return "egg";
+  if (["chickpea", "chickpeas", "lentil", "lentils", "bean", "beans", "peas", "pulse"].some(k => name.includes(k))) return "pulse";
+  if (["mushroom", "mushrooms"].some(k => name.includes(k))) return "mushroom";
+  if (["spinach", "kale", "lettuce", "cabbage", "greens"].some(k => name.includes(k))) return "green";
+  if (["potato", "potatoes", "sweet potato", "sweet potatoes"].some(k => name.includes(k))) return "potato";
+  if (["tomato", "tomatoes"].some(k => name.includes(k))) return "tomato";
+  if (["broccoli", "cauliflower", "zucchini", "carrot", "carrots", "bell pepper", "peppers", "onion", "onions", "garlic", "ginger", "chili"].some(k => name.includes(k))) return "veg";
+  if (["rice", "quinoa", "grain"].some(k => name.includes(k))) return "rice";
+  if (["pasta", "spaghetti", "noodle", "noodles", "macaroni"].some(k => name.includes(k))) return "pasta";
+  if (["oat", "oats", "oatmeal"].some(k => name.includes(k))) return "oat";
+  if (["bread", "toast", "bagel", "tortilla", "flatbread"].some(k => name.includes(k))) return "bread";
+  if (["cheese", "parmesan", "feta", "mozzarella", "cheddar"].some(k => name.includes(k))) return "cheese";
+  if (["milk", "cream", "yogurt", "butter", "heavy cream"].some(k => name.includes(k))) return "dairy";
+  if (["honey", "sugar", "maple", "syrup"].some(k => name.includes(k))) return "sweetener";
+  return "other";
+}
+
+// Highly intelligent dynamic recipe compiler for unmatched ingredients
+function synthesizeRecipesForIngredients(ingredients: string[], dietary: string[], cuisine: string): any[] {
+  const result: any[] = [];
+  const cleanIngs = ingredients.map(i => i.charAt(0).toUpperCase() + i.slice(1).toLowerCase());
+  
+  const count = 3; // Synthesize exactly 3 diverse dishes
+  
+  for (let idx = 0; idx < count; idx++) {
+    let name = "";
+    let originalName = "";
+    let country = "Global";
+    let region = "Fusion";
+    let culture = "";
+    let desc = "";
+    let prep = 15;
+    let cook = 20;
+    let difficulty = "Easy";
+    let matched = [...cleanIngs];
+    let extras: { name: string, amount: string, isPantryStaple: boolean }[] = [];
+    let instructions: string[] = [];
+    let calories = 350;
+    let protein = "12g";
+    let carbs = "40g";
+    let fat = "10g";
+    let fiber = "4g";
+    let proTips: string[] = [];
+    let funFact = "";
+
+    const hasMeat = cleanIngs.some(i => getIngredientCategory(i) === "meat");
+    const hasSeafood = cleanIngs.some(i => getIngredientCategory(i) === "seafood");
+    const hasTofu = cleanIngs.some(i => getIngredientCategory(i) === "tofu");
+    const hasEgg = cleanIngs.some(i => getIngredientCategory(i) === "egg");
+    const hasPulse = cleanIngs.some(i => getIngredientCategory(i) === "pulse");
+    const hasPasta = cleanIngs.some(i => getIngredientCategory(i) === "pasta");
+    const hasRice = cleanIngs.some(i => getIngredientCategory(i) === "rice");
+    const hasOat = cleanIngs.some(i => getIngredientCategory(i) === "oat");
+    const hasBread = cleanIngs.some(i => getIngredientCategory(i) === "bread");
+    
+    const primary = cleanIngs[0] || "Staples";
+    const secondary = cleanIngs[1] || "Aromatics";
+
+    if (idx === 0) {
+      // Slot 0: Savory Pan-Sear, Sauté, or Skillet Specialty
+      if (hasMeat || hasSeafood || hasTofu) {
+        const proteinName = cleanIngs.find(i => ["meat", "seafood", "tofu"].includes(getIngredientCategory(i))) || primary;
+        name = `Aromatic Sautéed ${proteinName} with Regional Spices`;
+        originalName = `Sauté de ${proteinName}`;
+        country = cuisine || "France";
+        region = "Provence";
+        culture = `This dish pays homage to standard home-style cooking techniques where a clean, rich glaze is emulsified on high heat to envelope pan-seared ${proteinName.toLowerCase()} alongside fresh seasonal aromatics.`;
+        desc = `A rustic, golden pan-seared ${proteinName.toLowerCase()} recipe cooked with fresh garlic, onions, and finished in a vibrant regional reduction.`;
+        prep = 15;
+        cook = 15;
+        difficulty = "Medium";
+        extras = [
+          { name: "Olive Oil", amount: "2 tbsp", isPantryStaple: true },
+          { name: "Fresh Garlic", amount: "3 cloves", isPantryStaple: true },
+          { name: "Black Pepper & Sea Salt", amount: "1 tsp each", isPantryStaple: true },
+          { name: "Fresh Herbs (Thyme or Rosemary)", amount: "3 sprigs", isPantryStaple: false }
+        ];
+        instructions = [
+          `Pat your ${proteinName.toLowerCase()} dry with a paper towel and season generously with sea salt and black pepper on all sides.`,
+          `Heat olive oil in a wide, heavy-bottomed skillet over medium-high heat until hot.`,
+          `Place the seasoned ${proteinName.toLowerCase()} in the skillet and sear for 5-6 minutes until a beautiful golden-brown crust forms.`,
+          `Add minced garlic and crushed herbs to the pan, bathing the ${proteinName.toLowerCase()} in the fragrant hot oil using a spoon.`,
+          `Cover and reduce heat slightly, cooking until the center is cooked through, then rest for 3 minutes before serving.`
+        ];
+        calories = 380;
+        protein = "28g";
+        carbs = "8g";
+        fat = "14g";
+        fiber = "1g";
+        proTips = [
+          `Do not move the ${proteinName.toLowerCase()} around during the first few minutes in the pan; this allows the signature crisp crust to develop.`,
+          `A splash of fresh lemon juice or cooking wine at the very end will deglaze the pan and create a glossy, chef-quality sauce.`
+        ];
+        funFact = `The French word 'Sauté' translates literally to 'jumped' or 'bounced', referring to the chef's motion of tossing ingredients quickly in a hot pan!`;
+      } else if (hasPasta) {
+        name = `Rustic Herb Pasta with ${primary}`;
+        originalName = `Pasta Rustica`;
+        country = "Italy";
+        region = "Tuscany";
+        culture = `Tuscan 'cucina povera' focuses on transforming humble kitchen staples into delicious feasts. This pasta highlights the simple infusion of garlic and ${primary.toLowerCase()} into high-quality olive oil.`;
+        desc = `Comforting wheat pasta tossed with sweet pan-seared ${primary.toLowerCase()}, fragrant minced garlic, and finished with fresh cracked pepper.`;
+        prep = 10;
+        cook = 15;
+        difficulty = "Easy";
+        extras = [
+          { name: "Extra Virgin Olive Oil", amount: "3 tbsp", isPantryStaple: true },
+          { name: "Garlic", amount: "4 cloves, sliced", isPantryStaple: true },
+          { name: "Parmesan Cheese", amount: "1/4 cup, grated", isPantryStaple: false },
+          { name: "Crushed Red Pepper", amount: "1/2 tsp", isPantryStaple: true }
+        ];
+        instructions = [
+          `Bring a large pot of salted water to a rolling boil and cook your pasta until perfectly al dente.`,
+          `Meanwhile, heat extra virgin olive oil in a pan over medium heat and add sliced garlic and red pepper flakes.`,
+          `Gently toss in your ${primary.toLowerCase()} and sauté until tender, making sure the garlic turns golden but not burnt.`,
+          `Drain the pasta, reserving a cup of the salty, starchy cooking water.`,
+          `Add the pasta directly to the pan with a splash of pasta water, shaking vigorously to emulsify the oil into a silky sauce.`
+        ];
+        calories = 420;
+        protein = "12g";
+        carbs = "65g";
+        fat = "11g";
+        fiber = "3g";
+        proTips = [
+          `Save that pasta water! The starch released during boiling acts as a natural binding agent, helping the sauce stick to your pasta.`,
+          `Top with fresh cracked black pepper and a drizzle of raw olive oil right before serving.`
+        ];
+        funFact = `In Italy, cooking pasta 'al dente' (literally 'to the tooth') is not just a preference, but a scientific standard that ensures better digestion and a lower glycemic index!`;
+      } else if (hasOat) {
+        name = `Golden Baked Oats with Caramelized ${primary}`;
+        originalName = `Oat Skillet Cake`;
+        country = "United Kingdom";
+        region = "Scotland";
+        culture = `Oats have been the agricultural backbone of Scotland for centuries. Traditionally boiled into savory porridges, this modern baking technique highlights the versatility of rustic whole-grain oats.`;
+        desc = `A delicious, warm skillet bake with a golden, toasted oat crust, sweet ${primary.toLowerCase()}, and subtle warm spices.`;
+        prep = 10;
+        cook = 20;
+        difficulty = "Easy";
+        extras = [
+          { name: "Milk or Water", amount: "1 cup", isPantryStaple: true },
+          { name: "Butter or Coconut Oil", amount: "1 tbsp", isPantryStaple: true },
+          { name: "Honey or Sugar", amount: "2 tbsp", isPantryStaple: true },
+          { name: "Cinnamon", amount: "1/2 tsp", isPantryStaple: true }
+        ];
+        instructions = [
+          `Preheat your oven to 375°F (190°C) and grease a small baking dish or oven-safe skillet with butter.`,
+          `In a bowl, mix your oats with cinnamon, a pinch of salt, and your chosen sweetener.`,
+          `Stir in the milk (or water) and fold in sliced pieces of your ${primary.toLowerCase()}.`,
+          `Transfer the mixture to the skillet and bake for 18-20 minutes until the top is golden and the center is set.`,
+          `Let cool for 2 minutes, then drizzle with honey and serve warm.`
+        ];
+        calories = 290;
+        protein = "8g";
+        carbs = "48g";
+        fat = "6g";
+        fiber = "6g";
+        proTips = [
+          `Add a handful of walnuts or almonds for a lovely crunch and healthy fats!`,
+          `If you don't have an oven, you can cook this on the stovetop on very low heat under a tight lid for 15 minutes.`
+        ];
+        funFact = `The ancient Romans originally viewed oats as a crop fit only for animals, but the Scots proved them wrong by crafting magnificent energy-packed oat cakes that powered their highland warriors!`;
+      } else {
+        name = `Rustic Sautéed ${primary} and Veggie Medley`;
+        originalName = `Sauté de Légumes`;
+        country = "Greece";
+        region = "Aegean Islands";
+        culture = `The Mediterranean lifestyle is centered on celebrating fresh garden harvests. This dish showcases ${primary.toLowerCase()} gently caramelized with olive oil, garlic, and wild herbs.`;
+        desc = `A colorful, vibrant, and nutritious skillet sauté featuring tender ${primary.toLowerCase()} and garden vegetables seasoned to perfection.`;
+        prep = 10;
+        cook = 12;
+        difficulty = "Easy";
+        extras = [
+          { name: "Olive Oil", amount: "2 tbsp", isPantryStaple: true },
+          { name: "Garlic", amount: "3 cloves, minced", isPantryStaple: true },
+          { name: "Dried Oregano & Thyme", amount: "1 tsp", isPantryStaple: true },
+          { name: "Lemon juice", amount: "1 tbsp", isPantryStaple: true }
+        ];
+        instructions = [
+          `Wash and chop your ${primary.toLowerCase()} and any companion vegetables into uniform, bite-sized pieces.`,
+          `Heat olive oil in a wide skillet over medium-high heat.`,
+          `Sauté your onions and garlic first for 2 minutes to establish a highly fragrant base.`,
+          `Add the chopped ${primary.toLowerCase()} and cook, tossing occasionally, for 8-10 minutes until tender and caramelized on the edges.`,
+          `Turn off the heat, squeeze fresh lemon juice over, sprinkle with oregano, and serve warm.`
+        ];
+        calories = 180;
+        protein = "4g";
+        carbs = "16g";
+        fat = "11g";
+        fiber = "4g";
+        proTips = [
+          `For a richer experience, crumble some Greek feta cheese over the top right before serving!`,
+          `Do not crowd the skillet; if there are too many vegetables, they will steam instead of caramelizing.`
+        ];
+        funFact = `In Greece, simple vegetable dishes are referred to as 'Lathera' (meaning cooked in olive oil), emphasizing the luxurious use of olive oil as a key nutritional ingredient rather than just a cooking medium!`;
+      }
+    } else if (idx === 1) {
+      // Slot 1: Aromatic Curry, Pilaf, or Savory Legume Stew
+      if (hasRice) {
+        name = `Fragrant Global Rice Pilaf with ${primary}`;
+        originalName = `Pilaf de Riz`;
+        country = "India";
+        region = "Kashmir";
+        culture = `Pilaf is an ancient grain-cooking method that traveled across the Silk Road. By frying rice grains in oil before simmering, each grain stays beautifully separate and absorbs maximum flavor.`;
+        desc = `Highly aromatic basmati rice cooked in a spiced broth with sweet caramelized ${primary.toLowerCase()} and savory garden herbs.`;
+        prep = 10;
+        cook = 20;
+        difficulty = "Easy";
+        extras = [
+          { name: "Rice (Basmati or Jasmine)", amount: "1 cup", isPantryStaple: false },
+          { name: "Cooking Oil or Butter", amount: "2 tbsp", isPantryStaple: true },
+          { name: "Cumin & Turmeric", amount: "1/2 tsp each", isPantryStaple: true },
+          { name: "Vegetable Broth or Water", amount: "2 cups", isPantryStaple: true }
+        ];
+        instructions = [
+          `Rinse your rice in cold water until the water runs clear; this removes excess surface starch.`,
+          `Heat oil in a heavy pot over medium heat and sauté your sliced ${primary.toLowerCase()} for 4 minutes until golden.`,
+          `Add your rice, turmeric, cumin, and a pinch of salt. Stir-fry the raw rice grains for 2 minutes to toast them.`,
+          `Pour in the hot broth or water, bring to a rolling boil, then cover with a tight lid.`,
+          `Reduce heat to low and cook undisturbed for 15 minutes. Turn off heat and let steam covered for 5 minutes before fluffing.`
+        ];
+        calories = 340;
+        protein = "6g";
+        carbs = "62g";
+        fat = "7g";
+        fiber = "2g";
+        proTips = [
+          `Never open the lid while the rice is simmering! The steam trapped inside is what actually cooks the grains to soft, fluffy perfection.`,
+          `Toss in toasted almonds or cashews at the end for an authentic Kashmiri royal texture.`
+        ];
+        funFact = `The oldest record of pilaf cooking dates back to the writings of Alexander the Great, who was served a magnificent golden rice banquet in Bactria in 328 BC!`;
+      } else if (hasPulse) {
+        const pulseName = cleanIngs.find(i => getIngredientCategory(i) === "pulse") || "Chickpeas";
+        name = `Rich Golden Spiced ${pulseName} Stew`;
+        originalName = `Chana Rasdar`;
+        country = "India";
+        region = "Punjab";
+        culture = `In Punjab, warm legume stews form the hearty backbone of family cooking. Slow-simmering ${pulseName.toLowerCase()} with tomatoes and onions helps the spices meld into a rich, soothing gravy.`;
+        desc = `A deeply satisfying, spicy legume curry prepared with slow-simmered tomatoes, onions, garlic, and fresh ${pulseName.toLowerCase()}.`;
+        prep = 10;
+        cook = 25;
+        difficulty = "Easy";
+        extras = [
+          { name: "Tomato Paste or Diced Tomato", amount: "1 cup", isPantryStaple: false },
+          { name: "Garam Masala", amount: "1 tsp", isPantryStaple: true },
+          { name: "Ginger", amount: "1 inch, grated", isPantryStaple: false },
+          { name: "Onion & Garlic", amount: "1 chopped, 3 cloves", isPantryStaple: true }
+        ];
+        instructions = [
+          `Heat cooking oil in a deep pan. Sauté chopped onions and minced garlic until beautifully golden brown.`,
+          `Add the grated ginger and diced tomatoes, cooking on medium heat until the tomatoes break down completely.`,
+          `Stir in your garam masala and salt, cooking for 1 minute to release aromatic spice oils.`,
+          `Pour in your cooked or canned ${pulseName.toLowerCase()} along with 1 cup of water, bring to a boil.`,
+          `Reduce heat and simmer uncovered for 15 minutes, crushing a few legumes with your spoon to thicken the delicious gravy.`
+        ];
+        calories = 290;
+        protein = "13g";
+        carbs = "44g";
+        fat = "5g";
+        fiber = "10g";
+        proTips = [
+          `A squeeze of fresh lime juice right before serving cuts through the rich spices and brightens the entire dish!`,
+          `Serve alongside simple basmati rice or flatbread for a complete, protein-packed meal.`
+        ];
+        funFact = `The word 'Garam Masala' translates to 'warm spice blend', designed in traditional Ayurvedic medicine to raise metabolic body heat and aid in optimal digestion!`;
+      } else {
+        name = `Warming Garden Broth with ${primary}`;
+        originalName = `Soupe de Campagne`;
+        country = "France";
+        region = "Auvergne";
+        culture = `French country soups are slow-simmered creations designed to stretch garden harvests into a comforting meal. It highlights the sweet, deeply aromatic release of onions and garlic in a warm broth.`;
+        desc = `A nourishing, clear vegetable broth loaded with tender simmered ${primary.toLowerCase()}, fragrant aromatics, and rustic herbs.`;
+        prep = 10;
+        cook = 30;
+        difficulty = "Easy";
+        extras = [
+          { name: "Olive Oil or Butter", amount: "1 tbsp", isPantryStaple: true },
+          { name: "Onion & Garlic", amount: "1 chopped, 2 cloves", isPantryStaple: true },
+          { name: "Vegetable Broth or Water", amount: "3 cups", isPantryStaple: true },
+          { name: "Dried Bay Leaf & Parsley", amount: "1 each", isPantryStaple: false }
+        ];
+        instructions = [
+          `In a deep pot, melt your butter or heat olive oil over medium heat. Sauté sliced onions and garlic until translucent.`,
+          `Add your sliced ${primary.toLowerCase()} and cook for 5 minutes, allowing them to release their sweet natural juices.`,
+          `Pour in the water or vegetable broth and add the bay leaf, salt, and black pepper.`,
+          `Bring to a gentle boil, then cover, reduce heat to low, and let simmer slowly for 20 minutes.`,
+          `Discard the bay leaf, ladle into deep bowls, and garnish with chopped fresh parsley.`
+        ];
+        calories = 140;
+        protein = "3g";
+        carbs = "18g";
+        fat = "6g";
+        fiber = "3g";
+        proTips = [
+          `If you have some stale bread, toast it with garlic and olive oil, place it at the bottom of the bowl, and pour the hot soup directly over it!`,
+          `Add a pinch of grated parmesan cheese or a splash of cream to elevate the broth's depth.`
+        ];
+        funFact = `In historical European peasant households, a pot of soup was kept simmering constantly on the hearth fire, with new ingredients added daily to create a continuous, flavorful 'perpetual stew'!`;
+      }
+    } else {
+      // Slot 2: Regional Flatbread, Salad, or Glazed Tapa Plate
+      if (hasBread) {
+        name = `Mediterranean Pan-Seared Garlic Toast with ${primary}`;
+        originalName = `Bruschetta Rustica`;
+        country = "Italy";
+        region = "Umbria";
+        culture = `Bruschetta was originally created by olive farmers in Umbria as a way to taste their freshly pressed olive oil on slices of bread charred over open wood fires.`;
+        desc = `Crispy, olive-oil toasted bread rubbed with raw fresh garlic, topped with sautéed ${primary.toLowerCase()} and sea salt.`;
+        prep = 5;
+        cook = 5;
+        difficulty = "Easy";
+        extras = [
+          { name: "Extra Virgin Olive Oil", amount: "2 tbsp", isPantryStaple: true },
+          { name: "Fresh Garlic Cloves", amount: "2 whole", isPantryStaple: true },
+          { name: "Coarse Sea Salt & Pepper", amount: "1/2 tsp each", isPantryStaple: true },
+          { name: "Fresh Herbs (Basil or Parsley)", amount: "3 leaves", isPantryStaple: false }
+        ];
+        instructions = [
+          `Slice your bread into thick, rustic slices.`,
+          `Heat a dry skillet or grill pan over high heat, and toast the bread slices until golden brown and crispy on both sides.`,
+          `Immediately upon removing from the pan, rub one side of the hot bread with a cut clove of raw garlic.`,
+          `Meanwhile, lightly sauté your ${primary.toLowerCase()} in a teaspoon of olive oil with salt and pepper.`,
+          `Spoon the ${primary.toLowerCase()} over the garlic-rubbed toast, drizzle with top-quality olive oil, and garnish with fresh herbs.`
+        ];
+        calories = 210;
+        protein = "5g";
+        carbs = "26g";
+        fat = "9g";
+        fiber = "2g";
+        proTips = [
+          `Make sure the bread is toasted very crispy; the rough texture acts like a grater to shave the raw garlic as you rub it!`,
+          `A drizzle of balsamic vinegar glaze adds a beautiful sweet-tangy complexity.`
+        ];
+        funFact = `The word 'bruschetta' comes from the Roman dialect verb 'bruscare', which translates directly to 'to roast or char over coals'!`;
+      } else {
+        name = `Refreshing Lemon-Herb Sautéed ${primary} Plate`;
+        originalName = `Insalata Calda de ${primary}`;
+        country = "Spain";
+        region = "Andalusia";
+        culture = `Spanish tapas are small plates meant for sharing, designed to emphasize natural, vibrant ingredient pairings. This warm plate focuses on sweet pan-caramelization balanced with bright fresh citrus.`;
+        desc = `A light, crisp, and beautifully balanced warm plate featuring pan-seared ${primary.toLowerCase()} dressed in a vibrant fresh lemon-herb vinaigrette.`;
+        prep = 10;
+        cook = 8;
+        difficulty = "Easy";
+        extras = [
+          { name: "Fresh Lemon", amount: "1 whole", isPantryStaple: false },
+          { name: "Olive Oil", amount: "2 tbsp", isPantryStaple: true },
+          { name: "Dried Oregano & Thyme", amount: "1 tsp each", isPantryStaple: true },
+          { name: "Honey", amount: "1 tsp", isPantryStaple: true }
+        ];
+        instructions = [
+          `In a small bowl, whisk olive oil, fresh squeezed lemon juice, honey, dried herbs, and salt to form a bright dressing.`,
+          `Slice your ${primary.toLowerCase()} into elegant, thin slices.`,
+          `Sauté the ${primary.toLowerCase()} slices in a hot pan with a drop of oil for 4 minutes until they take on a sweet caramelized edge.`,
+          `Arrange the warm ${primary.toLowerCase()} on a flat serving plate.`,
+          `Drizzle the fresh lemon-herb dressing evenly over the plate and finish with fresh lemon zest.`
+        ];
+        calories = 160;
+        protein = "2g";
+        carbs = "12g";
+        fat = "12g";
+        fiber = "2g";
+        proTips = [
+          `You can serve this warm dish over a bed of fresh spinach or salad greens; the warm vinaigrette will wilt them perfectly.`,
+          `Adding sliced toasted almonds on top provides a premium nuttiness and delightful crunch.`
+        ];
+        funFact = `The practice of Spanish 'Tapas' started when tavern owners began covering customers' wine glasses with small plates of savory snacks to keep fruit flies out of the sweet sherry!`;
+      }
+    }
+
+    result.push({
+      id: `synthetic-${idx}-${primary.toLowerCase()}-${country.toLowerCase()}`,
+      name,
+      originalName,
+      originCountry: country,
+      originRegion: region,
+      cultureAndHistory: culture,
+      description: desc,
+      prepTime: prep,
+      cookTime: cook,
+      difficulty,
+      servings: 2,
+      matchedIngredients: matched,
+      extraIngredients: extras,
+      instructions,
+      nutritionalFacts: {
+        calories,
+        protein,
+        carbs,
+        fat,
+        fiber
+      },
+      proTips,
+      funFoodFact: funFact
+    });
+  }
+
+  return result;
+}
+
+// Helper to compile a highly diverse list of other global dishes using user ingredients
+function getFallbackGlobalDishes(ingredients: string[]): any[] {
+  const userIngsLower = ingredients.map(i => i.toLowerCase());
+  const allDishes = [
+    {
+      keywords: ["chicken", "poultry", "meat"],
+      dish: { name: "Coq au Vin", origin: "France", description: "An authentic rustic French braise of chicken, red wine, lardons, and fresh mushrooms." }
+    },
+    {
+      keywords: ["chicken", "poultry", "curry"],
+      dish: { name: "Chicken Tikka Masala", origin: "India / UK", description: "Tender charred clay-oven chicken in a highly aromatic spiced tomato-cream masala sauce." }
+    },
+    {
+      keywords: ["chicken", "yakitori"],
+      dish: { name: "Yakitori", origin: "Japan", description: "Sizzling skewered chicken parts glazed with sweet tare soy sauce and grilled over binchotan charcoal." }
+    },
+    {
+      keywords: ["rice", "grain"],
+      dish: { name: "Hyderabadi Biryani", origin: "India", description: "A majestic dish of parboiled fragrant basmati rice layered with raw spiced marinated meat, saffron, and mint." }
+    },
+    {
+      keywords: ["rice", "arborio"],
+      dish: { name: "Risotto alla Milanese", origin: "Italy", description: "Creamy Lombardian arborio rice gently simmered with saffron, white wine, and aged parmesan." }
+    },
+    {
+      keywords: ["rice", "saffron"],
+      dish: { name: "Paella Valenciana", origin: "Spain", description: "Saffron-scented rice cooked over open wood flame with rabbit, chicken, butter beans, and rosemary." }
+    },
+    {
+      keywords: ["pasta", "wheat", "flour"],
+      dish: { name: "Cacio e Pepe", origin: "Italy", description: "Roman pasta emulsified with coarse black pepper, pecorino romano cheese, and hot starchy pasta water." }
+    },
+    {
+      keywords: ["pasta", "noodle"],
+      dish: { name: "Tonkotsu Ramen", origin: "Japan", description: "Chilled wheat noodles in a rich, milky broth boiled from pork marrow bones for 16 hours, served with soft eggs." }
+    },
+    {
+      keywords: ["flour", "bread"],
+      dish: { name: "Garlic Naan", origin: "India / Central Asia", description: "Fluffy leavened flatbread brushed with garlic-infused butter and baked inside a high-heat clay tandoor." }
+    },
+    {
+      keywords: ["chickpeas", "garbanzo", "pulse"],
+      dish: { name: "Hummus bi Tahini", origin: "Lebanon / Middle East", description: "Satin-smooth purée of boiled chickpeas, nutty tahini, fresh garlic, lemon juice, and cold-pressed olive oil." }
+    },
+    {
+      keywords: ["lentils", "pulse"],
+      dish: { name: "Dal Tadka", origin: "India", description: "Creamy split yellow lentils tempered with hot ghee, toasted cumin, garlic, and dried whole red chilies." }
+    },
+    {
+      keywords: ["chickpeas", "pulse"],
+      dish: { name: "Falafel", origin: "Egypt", description: "Crispy herb-packed patties of ground fava beans or chickpeas fried until beautifully golden-brown." }
+    },
+    {
+      keywords: ["tofu", "soy"],
+      dish: { name: "Mapo Tofu", origin: "China (Sichuan)", description: "Silken tofu set in a fiery, bright red, oil-based sauce loaded with fermented broad bean paste and Sichuan peppercorns." }
+    },
+    {
+      keywords: ["beef", "meat"],
+      dish: { name: "Boeuf Bourguignon", origin: "France", description: "Thick beef chuck slow-braised in full-bodied Burgundy red wine, beef broth, carrots, garlic, and pearl onions." }
+    },
+    {
+      keywords: ["beef", "taco"],
+      dish: { name: "Carne Asada Tacos", origin: "Mexico", description: "Char-grilled lime-marinated skirt steak on warm hand-pressed corn tortillas, finished with cilantro and onion." }
+    },
+    {
+      keywords: ["potato", "potatoes"],
+      dish: { name: "Gnocchi di Patate", origin: "Italy", description: "Pillowy-soft potato dumplings made from riced potato, flour, and egg, tossed in simple sage-butter." }
+    },
+    {
+      keywords: ["potato", "fries"],
+      dish: { name: "Classic French Fries", origin: "Belgium / France", description: "Double-fried russet potato batons, crispy on the exterior and fluffy like a cloud inside, seasoned with sea salt." }
+    },
+    {
+      keywords: ["tomato", "tomatoes"],
+      dish: { name: "Gazpacho Andaluz", origin: "Spain", description: "A refreshing, chilled liquid salad purée of ripe heirloom tomatoes, cucumbers, bell peppers, garlic, and olive oil." }
+    },
+    {
+      keywords: ["cheese", "dairy"],
+      dish: { name: "Fondue Savoyarde", origin: "Switzerland / France", description: "A melted blend of Gruyère and Emmental cheeses with dry white wine and garlic, kept warm in a communal pot." }
+    }
+  ];
+
+  const matched: any[] = [];
+  
+  // Find matches
+  for (const item of allDishes) {
+    const hasIngredient = item.keywords.some(keyword => {
+      return userIngsLower.some(userIng => userIng.includes(keyword) || keyword.includes(userIng));
+    });
+    if (hasIngredient) {
+      matched.push(item.dish);
+    }
+  }
+
+  // If we don't have enough matches, pad with extremely famous general global dishes
+  const generalDishes = [
+    { name: "Pad Thai", origin: "Thailand", description: "Stir-fried sweet-savory rice noodles with tofu, peanuts, bean sprouts, and a tamarind-lime sauce." },
+    { name: "Shakshuka", origin: "Tunisia / Israel", description: "Poached eggs nestled in a simmering, heavily spiced sauce of tomatoes, chili peppers, onions, and cumin." },
+    { name: "Tacos al Pastor", origin: "Mexico", description: "Spit-roasted pork marinated in dried chilies and spices, shaved onto corn tortillas with fresh pineapple and cilantro." },
+    { name: "Margherita Pizza", origin: "Italy", description: "Ancient style flatbread topped with sweet San Marzano tomatoes, fresh buffalo mozzarella, fragrant basil, and olive oil." },
+    { name: "Sushi", origin: "Japan", description: "Vinegared medium-grain white rice accompanied by various fresh raw seafood, vegetables, and rice vinegar." }
+  ];
+
+  let finalDishes = [...matched];
+  for (const general of generalDishes) {
+    if (finalDishes.length >= 6) break;
+    if (!finalDishes.some(d => d.name === general.name)) {
+      finalDishes.push(general);
+    }
+  }
+
+  return finalDishes.slice(0, 8);
+}
 
 // Helper to intelligently search and score fallback database based on pantry and constraints
 function getFallbackRecipes(userIngredients: string[], dietary: string[], cuisine: string) {
@@ -350,35 +1174,37 @@ function getFallbackRecipes(userIngredients: string[], dietary: string[], cuisin
     if (dietary && dietary.length > 0) {
       for (const diet of dietary) {
         if (diet === "vegetarian" || diet === "vegan") {
-          const meatKeywords = ["chicken", "beef", "pork", "meat", "salmon", "shrimp", "fish", "lamb"];
+          const meatKeywords = ["chicken", "beef", "pork", "meat", "salmon", "shrimp", "fish", "lamb", "ragu", "stroganoff", "fajita"];
           const containsMeat = recipe.matchedIngredients.some(i => meatKeywords.some(m => i.toLowerCase().includes(m))) ||
                                recipe.extraIngredients.some(i => meatKeywords.some(m => i.name.toLowerCase().includes(m))) ||
-                               recipeNameLower.includes("chicken") || recipeNameLower.includes("beef") || recipeNameLower.includes("fajita");
+                               meatKeywords.some(m => recipeNameLower.includes(m));
           if (containsMeat) {
             isCompatible = false;
             break;
           }
         }
         if (diet === "vegan") {
-          const dairyKeywords = ["cheese", "milk", "butter", "egg", "cream", "yogurt"];
+          const dairyKeywords = ["cheese", "milk", "butter", "egg", "cream", "yogurt", "parmesan", "custard"];
           const containsDairy = recipe.matchedIngredients.some(i => dairyKeywords.some(d => i.toLowerCase().includes(d))) ||
-                                recipe.extraIngredients.some(i => dairyKeywords.some(d => i.name.toLowerCase().includes(d)));
+                                recipe.extraIngredients.some(i => dairyKeywords.some(d => i.name.toLowerCase().includes(d))) ||
+                                recipeNameLower.includes("toast") || recipeNameLower.includes("shakshuka") || recipeNameLower.includes("tortilla");
           if (containsDairy) {
             isCompatible = false;
             break;
           }
         }
         if (diet === "gluten-free") {
-          const glutenKeywords = ["pasta", "spaghetti", "wheat", "flour", "bread", "noodle"];
+          const glutenKeywords = ["pasta", "spaghetti", "wheat", "flour", "bread", "noodle", "toast"];
           const containsGluten = recipe.matchedIngredients.some(i => glutenKeywords.some(g => i.toLowerCase().includes(g))) ||
-                                 recipe.extraIngredients.some(i => glutenKeywords.some(g => i.name.toLowerCase().includes(g)));
+                                 recipe.extraIngredients.some(i => glutenKeywords.some(g => i.name.toLowerCase().includes(g))) ||
+                                 recipeNameLower.includes("pasta") || recipeNameLower.includes("spaghetti") || recipeNameLower.includes("toast");
           if (containsGluten) {
             isCompatible = false;
             break;
           }
         }
         if (diet === "dairy-free") {
-          const dairyKeywords = ["cheese", "milk", "butter", "cream", "yogurt"];
+          const dairyKeywords = ["cheese", "milk", "butter", "cream", "yogurt", "parmesan"];
           const containsDairy = recipe.matchedIngredients.some(i => dairyKeywords.some(d => i.toLowerCase().includes(d))) ||
                                 recipe.extraIngredients.some(i => dairyKeywords.some(d => i.name.toLowerCase().includes(d)));
           if (containsDairy) {
@@ -414,7 +1240,7 @@ function getFallbackRecipes(userIngredients: string[], dietary: string[], cuisin
       const isMediterranean = country.includes("italy") || country.includes("greece") || country.includes("spain") || region.includes("mediterranean");
       const isLatinAmerican = country.includes("mexico") || region.includes("latin") || region.includes("border");
       const isMiddleEastern = country.includes("morocco") || country.includes("tunisia") || region.includes("middle east");
-      const isEuropean = country.includes("french") || country.includes("italy") || country.includes("spain") || region.includes("europe");
+      const isEuropean = country.includes("french") || country.includes("italy") || country.includes("spain") || region.includes("europe") || country.includes("norway") || country.includes("swiss");
       const isAfrican = country.includes("morocco") || country.includes("tunisia") || region.includes("africa");
 
       if (cuisineLower === "asian" && isAsian) cuisineScore = 6;
@@ -447,7 +1273,6 @@ function getFallbackRecipes(userIngredients: string[], dietary: string[], cuisin
 
     // If we didn't match any of their chosen ones directly but the recipe is compatible, put at least one as fallback
     if (finalMatched.length === 0 && actualMatched.length > 0) {
-      // Find which one was matched in extraIngredients
       const matchInExtras = recipe.extraIngredients.find(e => userIngsLower.some(ui => e.name.toLowerCase().includes(ui) || ui.includes(e.name.toLowerCase())));
       if (matchInExtras) {
         finalMatched.push(matchInExtras.name);
@@ -462,43 +1287,29 @@ function getFallbackRecipes(userIngredients: string[], dietary: string[], cuisin
       return !finalMatched.some(m => m.toLowerCase().includes(ext.name.toLowerCase()) || ext.name.toLowerCase().includes(m.toLowerCase()));
     });
 
-    // Ensure we don't list the same thing in both
     const customizedRecipe = {
       ...recipe,
       matchedIngredients: Array.from(new Set(finalMatched)),
       extraIngredients: finalExtra
     };
 
-    return { recipe: customizedRecipe, score: totalScore };
+    return { recipe: customizedRecipe, score: actualMatched.length > 0 ? totalScore : -1 };
   });
 
-  // Filter out invalid
-  const valid = scored.filter(s => s.score >= 0);
+  // Filter out invalid (only keep recipes that have actual matching ingredients, i.e. score > -1)
+  const valid = scored.filter(s => s.score > 0);
   
   // Sort descending by match score
   valid.sort((a, b) => b.score - a.score);
 
-  // Take top 4
-  const finalRecipes = valid.slice(0, 4).map(v => v.recipe);
+  // Take top 4 matching recipes
+  let finalRecipes = valid.slice(0, 4).map(v => v.recipe);
   
-  // If no recipes matched because of extremely strict ingredients, return 3 general ones that fit dietary guidelines
-  if (finalRecipes.length === 0) {
-    return FALLBACK_DATABASE.filter(r => {
-      // Quick filter on dietary only
-      if (dietary && dietary.length > 0) {
-        const nameLower = r.name.toLowerCase();
-        if (dietary.includes("vegetarian") || dietary.includes("vegan")) {
-          if (nameLower.includes("chicken") || nameLower.includes("fajita")) return false;
-        }
-        if (dietary.includes("vegan")) {
-          if (r.id === "shakshuka") return false; // eggs
-        }
-        if (dietary.includes("gluten-free")) {
-          if (r.id === "spaghetti-pomodoro") return false;
-        }
-      }
-      return true;
-    }).slice(0, 3);
+  // If we have less than 3 recipes matching, fill the rest with dynamically synthesized recipes
+  if (finalRecipes.length < 3) {
+    const needed = 3 - finalRecipes.length;
+    const synthesized = synthesizeRecipesForIngredients(userIngredients, dietary, cuisine);
+    finalRecipes = [...finalRecipes, ...synthesized.slice(0, needed)];
   }
 
   return finalRecipes;
@@ -526,8 +1337,10 @@ async function startServer() {
     // Check Cache
     if (recipeCache.has(cacheKey)) {
       console.log("Serving recipes from server cache.");
+      const cached = recipeCache.get(cacheKey);
       return res.json({ 
-        recipes: recipeCache.get(cacheKey), 
+        recipes: cached.recipes, 
+        allPossibleDishes: cached.allPossibleDishes || [],
         source: "cached",
         isFallback: false 
       });
@@ -545,7 +1358,9 @@ async function startServer() {
 
 Generate 3-4 distinct and authentic recipes from different countries or culinary regions of the world that utilize the provided ingredients. Avoid generic meals; prefer real, culturally significant regional dishes (e.g., Shakshuka, Coq au Vin, Gado-Gado, Chana Masala, Feijoada, Tacos al Pastor, Tom Yum, etc.).
 
-For each recipe, provide thorough historical and cultural background, comprehensive instructions, clear nutritional facts, and chef pro-tips. Make sure the JSON output perfectly matches the schema provided.`;
+In addition to the 3-4 main fully-detailed recipes, you MUST compile a separate comprehensive list of 6-12 other dishes in the world that can be made using these ingredients (or small variations of them) in the 'allPossibleDishes' property. For each, specify its name, origin country, and a 1-sentence description.
+
+For each of the 3-4 main recipes, provide thorough historical and cultural background, comprehensive instructions, clear nutritional facts, and chef pro-tips. Make sure the JSON output perfectly matches the schema provided.`;
 
       const prompt = `Generate suitable global recipes based on:
 Available ingredients: ${ingredients.join(", ")}
@@ -630,16 +1445,29 @@ Please output exactly the JSON format matching the schema.`;
                     "nutritionalFacts", "proTips", "funFoodFact"
                   ]
                 }
+              },
+              allPossibleDishes: {
+                type: Type.ARRAY,
+                description: "List of other famous dishes in the world that can be made using these ingredients. Focus on broad cultural diversity.",
+                items: {
+                  type: Type.OBJECT,
+                  properties: {
+                    name: { type: Type.STRING, description: "Name of the dish" },
+                    origin: { type: Type.STRING, description: "Country or culture of origin" },
+                    description: { type: Type.STRING, description: "A 1-sentence description of how this dish is made with these ingredients" }
+                  },
+                  required: ["name", "origin", "description"]
+                }
               }
             },
-            required: ["recipes"]
+            required: ["recipes", "allPossibleDishes"]
           }
         }
       });
 
-      // Implement a 12 second limit so the API call doesn't hang forever
+      // Implement a 35 second limit so the API call doesn't hang forever
       const timeoutPromise = new Promise<never>((_, reject) => {
-        setTimeout(() => reject(new Error("Gemini API call timed out")), 12000);
+        setTimeout(() => reject(new Error("Gemini API call timed out")), 35000);
       });
 
       const response = await Promise.race([apiCallPromise, timeoutPromise]);
@@ -652,9 +1480,10 @@ Please output exactly the JSON format matching the schema.`;
       
       // Save valid output to Cache
       if (parsedData && Array.isArray(parsedData.recipes) && parsedData.recipes.length > 0) {
-        recipeCache.set(cacheKey, parsedData.recipes);
+        recipeCache.set(cacheKey, parsedData);
         return res.json({ 
           recipes: parsedData.recipes, 
+          allPossibleDishes: parsedData.allPossibleDishes || [],
           source: "ai",
           isFallback: false 
         });
@@ -667,9 +1496,11 @@ Please output exactly the JSON format matching the schema.`;
       
       // Serve perfectly matched recipes instantly from fallback database
       const matchedLocalRecipes = getFallbackRecipes(ingredients, dietaryRestrictions, cuisinePreference);
+      const fallbackDishesList = getFallbackGlobalDishes(ingredients);
       
       return res.json({
         recipes: matchedLocalRecipes,
+        allPossibleDishes: fallbackDishesList,
         source: "fallback",
         isFallback: true,
         fallbackReason: error.message
@@ -722,7 +1553,7 @@ Keep your responses friendly, concise, highly informative, and easy to read. Str
       });
 
       const timeoutPromise = new Promise<never>((_, reject) => {
-        setTimeout(() => reject(new Error("Chef Gusto API call timed out")), 10000);
+        setTimeout(() => reject(new Error("Chef Gusto API call timed out")), 25000);
       });
 
       const response = await Promise.race([apiCallPromise, timeoutPromise]);
@@ -732,7 +1563,6 @@ Keep your responses friendly, concise, highly informative, and easy to read. Str
         reply: reply || "Ah, my apologies, the kitchen fires flickered! Could you repeat that?",
         source: "ai"
       });
-
     } catch (error: any) {
       console.warn("Chef Gusto API error or timeout, running offline kitchen AI:", error.message);
       
@@ -749,17 +1579,51 @@ Keep your responses friendly, concise, highly informative, and easy to read. Str
       const isNutrition = lowerMsg.includes("nutrition") || lowerMsg.includes("healthy") || lowerMsg.includes("calorie") || lowerMsg.includes("diet") || lowerMsg.includes("protein") || lowerMsg.includes("carb") || lowerMsg.includes("fat") || lowerMsg.includes("fiber") || lowerMsg.includes("fit");
       const isTrivia = lowerMsg.includes("trivia") || lowerMsg.includes("fact") || lowerMsg.includes("history") || lowerMsg.includes("origin") || lowerMsg.includes("culture") || lowerMsg.includes("story") || lowerMsg.includes("background") || lowerMsg.includes("where from") || lowerMsg.includes("traditional");
       const isProTips = lowerMsg.includes("pro tip") || lowerMsg.includes("tip") || lowerMsg.includes("secret") || lowerMsg.includes("advice") || lowerMsg.includes("chef tip") || lowerMsg.includes("taste better") || lowerMsg.includes("improve");
-      const isGreeting = lowerMsg.includes("hello") || lowerMsg.includes("hi") || lowerMsg.includes("hey") || lowerMsg.includes("gusto") || lowerMsg.includes("salutation") || lowerMsg.includes("morning") || lowerMsg.includes("evening");
+      const isGreeting = lowerMsg.includes("hello") || lowerMsg.includes("hi") || lowerMsg.includes("hey") || lowerMsg.includes("gusto") || lowerMsg.includes("salutation") || lowerMsg.includes("morning") || lowerMsg.includes("evening") || lowerMsg.includes("who are you") || lowerMsg.includes("your name") || lowerMsg.includes("about yourself");
+      const isSmallTalk = lowerMsg.includes("how are you") || lowerMsg.includes("how is it going") || lowerMsg.includes("doing well") || lowerMsg.includes("how's it going");
+      const isThankYou = lowerMsg.includes("thank") || lowerMsg.includes("thanks") || lowerMsg.includes("awesome") || lowerMsg.includes("great") || lowerMsg.includes("cool") || lowerMsg.includes("excellent");
+      const isSpicyAdjustment = lowerMsg.includes("spicy") || lowerMsg.includes("spice") || lowerMsg.includes("hot") || lowerMsg.includes("chili") || lowerMsg.includes("chilies") || lowerMsg.includes("pepper");
+
+      // Specific ingredient checking
+      let specificIngredientSub = "";
+      if (lowerMsg.includes("chicken") || lowerMsg.includes("beef") || lowerMsg.includes("pork") || lowerMsg.includes("meat")) {
+        specificIngredientSub = "For meat (like chicken or beef), the ultimate chef-grade substitution is **extra-firm seared tofu**, **tempeh**, or thick slices of **portobello mushrooms** sautéed with a dash of soy sauce and smoked paprika to capture that rich umami flavor!";
+      } else if (lowerMsg.includes("tofu")) {
+        specificIngredientSub = "Replacing tofu? Use **tempeh** for a nutty texture, cooked **chickpeas or white beans** for extra protein, or **seared seitan** for an incredibly dense and satisfying bite!";
+      } else if (lowerMsg.includes("egg") || lowerMsg.includes("eggs")) {
+        specificIngredientSub = "To replace eggs in baking, use **1 tbsp ground flaxseed mixed with 3 tbsp water** (let sit for 5 minutes) per egg, or **1/4 cup applesauce**. For savory dishes or scrambles, **scrambled silken tofu** with a pinch of turmeric and black salt (kala namak) mimics egg texture beautifully!";
+      } else if (lowerMsg.includes("milk") || lowerMsg.includes("cream") || lowerMsg.includes("dairy") || lowerMsg.includes("heavy cream")) {
+        specificIngredientSub = "For dairy milk or heavy cream, use **canned full-fat coconut milk** (excellent for curries and soups), **unsweetened oat milk** (perfect neutral replacement), or blend **soaked raw cashews** with water until smooth for a luxurious, rich cashew cream!";
+      } else if (lowerMsg.includes("cheese") || lowerMsg.includes("parmesan")) {
+        specificIngredientSub = "To substitute cheese or parmesan, try **nutritional yeast flakes** for a nutty, savory cheese flavor, **artisanal cashew cheese**, or crumbled **vegan feta** made from tofu or almonds!";
+      } else if (lowerMsg.includes("butter")) {
+        specificIngredientSub = "For butter in cooking, **extra virgin olive oil** is spectacular. In baking, use **virgin coconut oil** (1:1 ratio) or **ripe mashed avocado** for a healthy fat replacement!";
+      } else if (lowerMsg.includes("pasta") || lowerMsg.includes("wheat") || lowerMsg.includes("bread") || lowerMsg.includes("flour")) {
+        specificIngredientSub = "Looking for a gluten-free swap for wheat or pasta? Use **gluten-free brown rice pasta**, **delicate rice noodles**, **spiralized zucchini ribbons (zoodles)**, or **quinoa** as a high-protein base!";
+      } else if (lowerMsg.includes("garlic") || lowerMsg.includes("onion")) {
+        specificIngredientSub = "If you have a sensitivity or lack garlic/onions, you can use **asafoetida (hing)** powder (just a tiny pinch fried in oil mimics onion-garlic flavor perfectly!), chopped **chives**, or the green parts of **scallions/spring onions**.";
+      }
 
       if (isGreeting) {
         if (contextRecipe) {
           reply = `Salutations, my culinary apprentice! 👨‍🍳 I see you are gazing at the magnificent ${rName}, an authentic masterpiece of ${contextRecipe.originCountry}! \n\nHow can I guide your hands in the kitchen today? Ask me about **substitutions**, **cooking steps**, **nutritional composition**, **pairings**, or the **beautiful history** of this dish!`;
         } else {
-          reply = "Salutations, my culinary apprentice! 👨‍🍳 I am **Chef Gusto**, your humble kitchen mentor. My digital recipe stove is running in high-fidelity offline mode, but my knowledge of world flavors is as hot as a wood-fired oven! \n\nWhat are we simmering today? Select a recipe and ask me about substitutions, steps, pairings, or chef secrets!";
+          reply = "Salutations, my culinary apprentice! 👨‍🍳 I am **Chef Gusto**, your personal kitchen mentor. My digital recipe stove is running in high-fidelity offline mode, but my knowledge of world flavors is as hot as a wood-fired oven! \n\nWhat are we simmering today? Select a recipe and ask me about substitutions, steps, pairings, or chef secrets!";
         }
       } 
+      else if (isSmallTalk) {
+        reply = "My kitchen fires are burning bright and my copper pans are polished! 👨‍🍳 I am absolutely thrilled to help you master world flavors today. What ingredient or recipe secrets shall we unlock next, my friend?";
+      }
+      else if (isThankYou) {
+        reply = "You are most welcome, my talented apprentice! 👨‍🍳 May your stove run hot and your seasonings be absolutely perfect. Remember: cooking is an art, and you are the artist! Let me know if you have any other questions!";
+      }
+      else if (isSpicyAdjustment) {
+        reply = "Ah, adjusting the heat—the true mark of a seasoned chef! 🌶️ \n\n* **To raise the heat**: fold in minced fresh chilies, cayenne pepper, red pepper flakes, or a dash of sriracha. Toasting them in the oil early makes the heat blossom!\n* **To soothe the heat**: add a splash of cream, yogurt, or coconut milk. The fats naturally bind to the capsaicin to mellow it down. A sweet note (honey or sugar) or a squeeze of fresh lime juice also balances out excessive spice beautifully.";
+      }
       else if (isSubstitution) {
-        if (contextRecipe) {
+        if (specificIngredientSub) {
+          reply = `Ah! A brilliant culinary improvisation! \n\n${specificIngredientSub} \n\nDo you need any other swaps for this dish?`;
+        } else if (contextRecipe) {
           reply = `Ah! A brilliant culinary improvisation for ${rName}! Let us look at authentic substitutions for key ingredients in this dish:
 \n* **If replacing Chicken / Meat**: Try firm tofu, seared portobello mushrooms, or thick eggplant steaks to absorb the exquisite spices.
 * **If replacing Pasta / Wheat**: Use gluten-free pasta, ribboned zucchini, or delicate rice noodles.
@@ -856,13 +1720,25 @@ Keep your responses friendly, concise, highly informative, and easy to read. Str
         }
       }
       else {
+        // Hash message to deterministically select one of 5 gorgeous responses to maximize diversity
+        let hash = 0;
+        for (let i = 0; i < message.length; i++) {
+          hash = message.charCodeAt(i) + ((hash << 5) - hash);
+        }
+        const index = Math.abs(hash) % 5;
+        
+        const dynamicReplies = [
+          "Ah, a fascinating culinary inquiry! 👨‍🍳 While my offline copper stove is simmering, here is a chef secret: always finish your savory dishes with a tiny splash of fresh acid (like lemon juice or vinegar) right at the end. It instantly wakes up all the flavors! What else can I guide you with?",
+          "Mamma Mia! Your curiosity is like a rolling boil! 👨‍🍳 When cooking, remember to always toast your dry spices in hot oil for 30 seconds before adding liquids to unlock their full essential oils. What other kitchen questions do you have?",
+          "A splendid question from my promising kitchen apprentice! 👨‍🍳 A universal tip from my French training: never overcrowd your pan when searing. If ingredients touch, they steam instead of forming that beautiful golden crust. Tell me, are we looking to adjust steps, find a substitution, or pair this with a drink?",
+          "My culinary instincts are tingling! 👨‍🍳 Here is a major secret: if your sauce or soup tastes too salty, add a peeled, halved potato. It will act like a sponge and absorb excess sodium as it simmers! What other kitchen mysteries shall we solve?",
+          "Magnificent! Food is a bridge between cultures. 👨‍🍳 Remember to always season in layers—a pinch of salt when sautéing, a pinch while simmering, and a final adjust before plating. This builds deep, three-dimensional flavor. Let me know what specific recipe details you need!"
+        ];
+        
         if (contextRecipe) {
-          reply = `Mamma Mia! What a delightful kitchen inquiry! While our digital stove is simmering in offline mode, let me give you a custom tip for your ${rName}:
-\n* **Season in Layers**: Always salt the dish slightly at each phase (aromatics, simmering, and plating) to build a multidimensional flavor profile.
-* **Fresh Herb Finish**: Always fold in your soft leafy herbs (like cilantro, basil, or parsley) at the absolute end, off the heat, so they retain their bright, fresh color and aroma.
-\nLet me know if you would like to explore **substitutions**, **cooking instructions**, **cultural history**, or **pairings** for this dish!`;
+          reply = `Mamma Mia! What a delightful kitchen inquiry! While our digital stove is simmering in offline mode, let me give you a custom tip for your ${rName}:\n\n* **Season in Layers**: Always salt the dish slightly at each phase (aromatics, simmering, and plating) to build a multidimensional flavor profile.\n* **Fresh Herb Finish**: Always fold in your soft leafy herbs (like cilantro, basil, or parsley) at the absolute end, off the heat, so they retain their bright, fresh color and aroma.\n\nLet me know if you would like to explore **substitutions**, **cooking instructions**, **cultural history**, or **pairings** for this dish!`;
         } else {
-          reply = "Mamma Mia! That is a fascinating kitchen question. While my digital recipe stove is running on offline mode right now, here is a golden chef tip: Always season in layers (a little salt at the start, middle, and end) and never overcrowd your pan if you want a beautiful, caramelized golden sear! What other kitchen secrets can I share?";
+          reply = dynamicReplies[index];
         }
       }
 

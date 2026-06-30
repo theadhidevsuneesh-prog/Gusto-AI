@@ -9,9 +9,18 @@ import DietarySelector from "./components/DietarySelector";
 import RecipeCard from "./components/RecipeCard";
 import RecipeDetail from "./components/RecipeDetail";
 import ChefGustoChat from "./components/ChefGustoChat";
-import { Recipe, MealPlan } from "./types";
+import { Recipe, MealPlan, GlobalDish } from "./types";
 
 const INITIAL_INGREDIENTS = ["Chicken", "Tomato", "Onion", "Garlic", "Rice"];
+
+const DEMO_GLOBAL_DISHES: GlobalDish[] = [
+  { name: "Coq au Vin", origin: "France", description: "Braised chicken in red Burgundy wine, mushrooms, and garlic." },
+  { name: "Chicken Tikka Masala", origin: "India / UK", description: "Charred chicken chunks in a creamy, spiced tomato masala sauce." },
+  { name: "Arroz con Pollo", origin: "Spain / Latin America", description: "A gorgeous, vibrant dish of seasoned chicken and yellow rice cooked in a single pot." },
+  { name: "Hainan Chicken Rice", origin: "China / Singapore", description: "Poached tender chicken with garlic-ginger infused rice and chili sauces." },
+  { name: "Oyako Donburi", origin: "Japan", description: "Simmered chicken, eggs, and sweet onions over a hot bowl of rice." },
+  { name: "Chana Masala", origin: "India", description: "Spiced chickpeas simmered with onions, garlic, ginger, and tomatoes." }
+];
 
 // Some awesome fallback recipes to show before first generation or if there is no connection/API issues
 const DEMO_RECIPES: Recipe[] = [
@@ -140,6 +149,7 @@ export default function App() {
   const [cuisinePreference, setCuisinePreference] = useState<string>("");
   
   const [recipes, setRecipes] = useState<Recipe[]>(DEMO_RECIPES);
+  const [allPossibleDishes, setAllPossibleDishes] = useState<GlobalDish[]>(DEMO_GLOBAL_DISHES);
   const [recipeSource, setRecipeSource] = useState<"ai" | "cached" | "fallback" | "initial">("initial");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -211,6 +221,7 @@ export default function App() {
       const data = await response.json();
       if (data && Array.isArray(data.recipes)) {
         setRecipes(data.recipes);
+        setAllPossibleDishes(data.allPossibleDishes || []);
         setRecipeSource(data.source || (data.isFallback ? "fallback" : "ai"));
         setActiveTab("explore");
       } else {
@@ -446,6 +457,69 @@ export default function App() {
                 ) : (
                   <div className="flex-1 text-center py-16 bg-white rounded-2xl border border-[#1A1A1A]/5 p-8" id="empty-recipes">
                     <p className="text-stone-400 text-sm mb-4">No culinary routes matched your pantry ingredients. Try adding basic staples like Onion, Tomato, Garlic, Rice, or Chicken.</p>
+                  </div>
+                )}
+
+                {/* Global Dishes Section */}
+                {!loading && allPossibleDishes.length > 0 && (
+                  <div className="mt-8 border-t border-[#1A1A1A]/10 pt-8 animate-in fade-in slide-in-from-bottom-3 duration-500" id="global-dishes-section">
+                    <div className="flex items-center gap-2.5 mb-5">
+                      <div className="p-1.5 bg-[#C7522A]/15 text-[#C7522A] rounded-lg">
+                        <Globe className="w-5 h-5" />
+                      </div>
+                      <div>
+                        <h4 className="font-serif italic font-bold text-xl text-[#1A1A1A]">Other Global Masterpieces Possible</h4>
+                        <p className="text-[11px] text-stone-500 mt-0.5">Famous dishes from various cultures that can be crafted with your pantry ingredients.</p>
+                      </div>
+                    </div>
+                    
+                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4" id="global-dishes-grid">
+                      {allPossibleDishes.map((dish, dIdx) => (
+                        <motion.div
+                          key={dish.name + dIdx}
+                          initial={{ opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ delay: dIdx * 0.05 }}
+                          whileHover={{ scale: 1.02, translateY: -2 }}
+                          className="bg-white hover:bg-[#F9F7F2]/40 border border-[#1A1A1A]/5 hover:border-[#C7522A]/30 rounded-2xl p-4 flex flex-col justify-between transition-all duration-300 shadow-[0_2px_8px_-3px_rgba(0,0,0,0.05)]"
+                        >
+                          <div>
+                            <div className="flex items-start justify-between gap-2">
+                              <h5 className="font-serif font-black text-stone-900 text-sm">{dish.name}</h5>
+                              <span className="px-2 py-0.5 bg-[#1A1A1A]/5 text-stone-600 rounded-full text-[9px] font-bold shrink-0 uppercase tracking-wider">
+                                {dish.origin}
+                              </span>
+                            </div>
+                            <p className="text-stone-500 text-[11px] leading-relaxed mt-2">{dish.description}</p>
+                          </div>
+                          <div className="flex items-center gap-1 mt-3.5 text-[10px] font-bold text-[#C7522A] cursor-pointer group hover:underline"
+                               onClick={() => {
+                                 const toggleBtn = document.getElementById("chef-gusto-toggle");
+                                 if (toggleBtn) {
+                                   toggleBtn.click();
+                                   // Try to trigger a chat ask with a slight timeout so the chat drawer opens first
+                                   setTimeout(() => {
+                                     const chatInput = document.querySelector("#chef-gusto-panel input") as HTMLInputElement;
+                                     if (chatInput) {
+                                       chatInput.value = `How do I make ${dish.name} from ${dish.origin}?`;
+                                       // Trigger React input change
+                                       const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value')?.set;
+                                       if (setter) {
+                                         setter.call(chatInput, `How do I make ${dish.name} from ${dish.origin}?`);
+                                         chatInput.dispatchEvent(new Event('input', { bubbles: true }));
+                                         chatInput.focus();
+                                       }
+                                     }
+                                   }, 100);
+                                 }
+                               }}
+                          >
+                            <span>Ask Chef Gusto how to cook this</span>
+                            <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
+                          </div>
+                        </motion.div>
+                      ))}
+                    </div>
                   </div>
                 )}
               </motion.div>
