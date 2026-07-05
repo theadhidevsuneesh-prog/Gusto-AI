@@ -1322,7 +1322,11 @@ async function startServer() {
 
   // API Route for recipe generation
   app.post("/api/recipes/generate", async (req, res) => {
-    const { ingredients, dietaryRestrictions, cuisinePreference } = req.body;
+    const body = req.body || {};
+    const ingredients = body.ingredients;
+    const dietaryRestrictions = body.dietaryRestrictions;
+    const cuisinePreference = body.cuisinePreference;
+
     if (!ingredients || !Array.isArray(ingredients) || ingredients.length === 0) {
       return res.status(400).json({ error: "Ingredients are required" });
     }
@@ -1510,7 +1514,11 @@ Please output exactly the JSON format matching the schema.`;
 
   // API Route for Chef Gusto Chatbot
   app.post("/api/chat", async (req, res) => {
-    const { message, history, contextRecipe } = req.body;
+    const body = req.body || {};
+    const message = body.message;
+    const history = body.history;
+    const contextRecipe = body.contextRecipe;
+
     if (!message) {
       return res.status(400).json({ error: "Message is required" });
     }
@@ -1520,11 +1528,13 @@ Please output exactly the JSON format matching the schema.`;
         throw new Error("No API key configured");
       }
 
-      // Format chat history
-      const formattedHistory = (history || []).map((msg: any) => ({
-        role: msg.role === "user" ? "user" : "model",
-        parts: [{ text: msg.text }]
-      }));
+      // Format chat history securely
+      const formattedHistory = (history || [])
+        .filter((msg: any) => msg && typeof msg === "object")
+        .map((msg: any) => ({
+          role: msg.role === "user" ? "user" : "model",
+          parts: [{ text: msg.text || "" }]
+        }));
 
       // Append current message
       formattedHistory.push({
@@ -1635,7 +1645,7 @@ Keep your responses friendly, concise, highly informative, and easy to read. Str
         }
       }
       else if (isSteps) {
-        if (contextRecipe && contextRecipe.instructions) {
+        if (contextRecipe && Array.isArray(contextRecipe.instructions)) {
           const stepsList = contextRecipe.instructions.map((step: string, idx: number) => `**Step ${idx + 1}**: ${step}`).join("\n\n");
           reply = `Ah, let us walk through the preparation of ${rName} together! Here is the master-class method:
 \n${stepsList}
@@ -1684,11 +1694,11 @@ Keep your responses friendly, concise, highly informative, and easy to read. Str
         if (contextRecipe && contextRecipe.nutritionalFacts) {
           const nf = contextRecipe.nutritionalFacts;
           reply = `Ah! Let us gaze upon the beautiful, wholesome fuel that is ${rName}! Per serving, this nutritious marvel offers:
-\n* **Calories**: approx. **${nf.calories}** kcal
-* **Protein**: **${nf.protein}**
-* **Carbohydrates**: **${nf.carbs}**
-* **Healthy Fats**: **${nf.fat}**
-* **Dietary Fiber**: **${nf.fiber}**
+\n* **Calories**: approx. **${nf.calories || "N/A"}** kcal
+* **Protein**: **${nf.protein || "N/A"}**
+* **Carbohydrates**: **${nf.carbs || "N/A"}**
+* **Healthy Fats**: **${nf.fat || "N/A"}**
+* **Dietary Fiber**: **${nf.fiber || "N/A"}**
 \n**Chef Gusto's Health Tip**: To keep this dish incredibly clean and align it with the legendary Mediterranean Blue Zone diet, use cold-pressed extra virgin olive oil, keep sodium moderate, and load up on fresh leafy herbs like cilantro or flat-leaf parsley!`;
         } else {
           reply = "Nutritional awareness is the key to longevity! Most global classics are built on whole foods: plant proteins (lentils, chickpeas, tofu), fresh aromatics (garlic, onion, ginger), and colorful vegetables. This naturally provides high fiber and antioxidants. Select any recipe, and I will display its exact calorie, protein, and macronutrient profile!";
@@ -1697,16 +1707,16 @@ Keep your responses friendly, concise, highly informative, and easy to read. Str
       else if (isTrivia) {
         if (contextRecipe) {
           reply = `Ah! You wish to taste the rich cultural history of ${rName}? Let me paint the picture for you:
-\n* **Origin**: ${contextRecipe.originCountry} (${contextRecipe.originRegion || "Ancient regional routes"})
-* **History**: ${contextRecipe.cultureAndHistory}
-\n**Did You Know?** ${contextRecipe.funFoodFact}
+\n* **Origin**: ${contextRecipe.originCountry || "N/A"} (${contextRecipe.originRegion || "Ancient regional routes"})
+* **History**: ${contextRecipe.cultureAndHistory || "N/A"}
+\n**Did You Know?** ${contextRecipe.funFoodFact || "Every traditional recipe has evolved over centuries of migration and trade!"}
 \nEvery bite of food carries the legacy of ancient spice routes and human migration. Isn't that beautiful?`;
         } else {
           reply = "Ah, the beautiful tapestry of food history! Did you know that the humble tomato originated in the Andes of South America and was once feared as poisonous when first brought to Europe in the 16th century? Today, it is the soul of Italian pomodoro and Moroccan harira alike! Select a recipe to discover its fascinating regional heritage.";
         }
       }
       else if (isProTips) {
-        if (contextRecipe && contextRecipe.proTips) {
+        if (contextRecipe && Array.isArray(contextRecipe.proTips)) {
           const tipsList = contextRecipe.proTips.map((tip: string) => `* ${tip}`).join("\n");
           reply = `Ah, you wish to unlock the closely guarded secrets of ${rName}? Here is my personal, master-chef advice:
 \n${tipsList}
