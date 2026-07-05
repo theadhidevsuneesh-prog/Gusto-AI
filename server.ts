@@ -1318,6 +1318,16 @@ function getFallbackRecipes(userIngredients: string[], dietary: string[], cuisin
 async function startServer() {
   const app = express();
   app.use(express.json());
+
+  // Graceful JSON body parser error handling to prevent HTML error pages
+  app.use((err: any, req: any, res: any, next: any) => {
+    if (err instanceof SyntaxError && 'status' in err && err.status === 400 && 'body' in err) {
+      console.error("Malformed JSON received:", err.message);
+      return res.status(400).json({ error: "Malformed JSON payload in request" });
+    }
+    next();
+  });
+
   const PORT = 3000;
 
   // API Route for recipe generation
@@ -1515,7 +1525,7 @@ Please output exactly the JSON format matching the schema.`;
   // API Route for Chef Gusto Chatbot
   app.post("/api/chat", async (req, res) => {
     const body = req.body || {};
-    const message = body.message;
+    const message = typeof body.message === "string" ? body.message.trim() : (body.message ? String(body.message).trim() : "");
     const history = body.history;
     const contextRecipe = body.contextRecipe;
 
@@ -1758,6 +1768,15 @@ Keep your responses friendly, concise, highly informative, and easy to read. Str
         fallbackReason: error.message
       });
     }
+  });
+
+  // API error handler to catch any unhandled route exceptions and return JSON instead of HTML
+  app.use("/api", (err: any, req: any, res: any, next: any) => {
+    console.error("Unhandled API error in /api endpoint:", err);
+    res.status(500).json({ 
+      error: "An internal server error occurred",
+      message: err.message || "Unknown server error" 
+    });
   });
 
   // Vite middleware for development

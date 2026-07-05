@@ -101,11 +101,45 @@ export default function ChefGustoChat({ activeRecipe }: ChefGustoChatProps) {
         }),
       });
 
-      if (!response.ok) {
-        throw new Error("Stove flames flickered. Failed to communicate with Chef Gusto.");
+      let data: any;
+      const contentType = response.headers.get("content-type");
+      
+      if (response.ok) {
+        if (contentType && contentType.includes("application/json")) {
+          data = await response.json();
+          
+          if (!data || typeof data.reply !== "string") {
+            throw new Error("Chef Gusto returned a quiet or invalid culinary response.");
+          }
+        } else {
+          const text = await response.text();
+          console.warn("Chef Gusto API returned text instead of JSON:", text.substring(0, 100));
+          throw new Error("The kitchen chimney is releasing steam (Received a non-JSON response from server).");
+        }
+      } else {
+        // Handle server errors
+        let errMsg = "Stove flames flickered. Failed to communicate with Chef Gusto.";
+        try {
+          if (contentType && contentType.includes("application/json")) {
+            const errData = await response.json();
+            if (errData && errData.message) {
+              errMsg = `${errMsg} (${errData.message})`;
+            } else if (errData && errData.error) {
+              errMsg = `${errMsg} (${errData.error})`;
+            }
+          } else {
+            const errText = await response.text();
+            if (errText && errText.length < 200) {
+              errMsg = `${errMsg} (Server message: ${errText.trim()})`;
+            } else {
+              errMsg = `${errMsg} (Status code: ${response.status})`;
+            }
+          }
+        } catch (e) {
+          errMsg = `${errMsg} (Status code: ${response.status})`;
+        }
+        throw new Error(errMsg);
       }
-
-      const data = await response.json();
       
       const gustoMessage: Message = {
         id: Math.random().toString(),
