@@ -129,7 +129,9 @@ export default function ChefGustoChat({ activeRecipe }: ChefGustoChatProps) {
             }
           } else {
             const errText = await response.text();
-            if (errText && errText.length < 200) {
+            if (response.status === 404 || (errText && (errText.includes("NOT_FOUND") || errText.includes("The page could not be found")))) {
+              errMsg = "The kitchen stove is currently preheating (the backend is warming up or updating). Please wait a few seconds and tap 'Retry connection' below!";
+            } else if (errText && errText.length < 200) {
               errMsg = `${errMsg} (Server message: ${errText.trim()})`;
             } else {
               errMsg = `${errMsg} (Status code: ${response.status})`;
