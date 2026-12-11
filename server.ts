@@ -1327,6 +1327,17 @@ export function createApp() {
     next();
   });
 
+  // Health checks (also used to verify the serverless deployment)
+  const health = (name: string) => (_req: any, res: any) => {
+    res.json({
+      ok: true,
+      endpoint: name,
+      aiConfigured: Boolean(process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY.trim()),
+    });
+  };
+  app.get("/api/chat", health("chat"));
+  app.get("/api/recipes/generate", health("recipes/generate"));
+
   // API Route for recipe generation
   app.post("/api/recipes/generate", async (req, res) => {
     const body = req.body || {};
