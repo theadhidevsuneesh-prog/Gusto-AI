@@ -6,6 +6,8 @@
 
 An heirloom-quality, AI-powered cookbook. Tell it what's in your pantry and it composes authentic dishes from around the world, each annotated with the culture and history behind the plate.
 
+**Live site:** [gusto-ai.vercel.app](https://gusto-ai.vercel.app)
+
 </div>
 
 ---
