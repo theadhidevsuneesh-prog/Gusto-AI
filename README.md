@@ -1,20 +1,56 @@
 <div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
+
+# Gusto.AI — The Chef's Global Cookbook
+
+*Recipes with provenance, crafted with craft.*
+
+An heirloom-quality, AI-powered cookbook. Tell it what's in your pantry and it composes authentic dishes from around the world, each annotated with the culture and history behind the plate.
+
 </div>
 
-# Run and deploy your AI Studio app
+---
 
-This contains everything you need to run your app locally.
+## Features
 
-View your app in AI Studio: https://ai.studio/apps/6b9f2614-fda2-45fd-8bac-4c5056714094
+- **Pantry-matched recipes** — pick or type ingredients and get authentic regional dishes ranked by how well they match.
+- **Provenance for every dish** — origin, region, native-script name, culinary history and fun facts.
+- **Dietary & cuisine preferences** — filter by diet restrictions and favourite cuisines.
+- **Private Collection** — save favourites, stored in your browser.
+- **Weekly Menu Planner** — arrange dishes across the week.
+- **Chef Gusto** — an AI cooking assistant for questions about any recipe.
+- **Graceful fallback** — a hand-crafted recipe library keeps the app working without an API connection.
+
+## Design
+
+A premium cookbook aesthetic: ivory paper, burgundy and gold accents, Playfair Display and Cormorant Garamond typography, gilded recipe cards and ornamental dividers.
+
+## Tech Stack
+
+React 19 · TypeScript · Vite · Tailwind CSS 4 · Motion · Express · Google Gemini (`@google/genai`)
 
 ## Run Locally
 
-**Prerequisites:**  Node.js
-
+**Prerequisites:** Node.js
 
 1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+   ```bash
+   npm install
+   ```
+2. Copy `.env.example` to `.env.local` and set `GEMINI_API_KEY` to your Gemini API key.
+3. Start the app:
+   ```bash
+   npm run dev
+   ```
+
+## Scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the dev server (Express + Vite) |
+| `npm run build` | Build the client and bundle the server |
+| `npm start` | Run the production build |
+| `npm run lint` | Type-check with `tsc` |
+
+## Author
+
+Curated & developed by **Adhidev Suneesh**.

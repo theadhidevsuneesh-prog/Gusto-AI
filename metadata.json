@@ -1,6 +1,8 @@
 {
-  "name": "AI Recipe Generator & Food Guide",
-  "description": "An AI-powered recipe finder that generates global recipes based on ingredients you have, complete with cultural background, nutritional highlights, and interesting food history.",
+  "name": "Gusto.AI — The Chef's Global Cookbook",
+  "description": "A premium, AI-powered chef's cookbook that composes authentic global recipes from the ingredients in your pantry, annotated with cultural provenance, nutrition and food history.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

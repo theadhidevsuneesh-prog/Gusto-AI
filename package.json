@@ -1,5 +1,5 @@
 {
-  "name": "react-example",
+  "name": "gusto-ai",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -33,5 +33,6 @@
     "tsx": "^4.21.0",
     "typescript": "~5.8.2",
     "vite": "^6.2.3"
-  }
+  },
+  "description": "A premium, AI-powered chef's cookbook that composes authentic global recipes from the ingredients in your pantry, annotated with cultural provenance, nutrition and food history."
 }
