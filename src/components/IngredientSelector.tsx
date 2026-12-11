@@ -11,22 +11,22 @@ const CATEGORIES = [
   {
     name: "Proteins & Pulses",
     items: ["Chicken", "Beef", "Pork", "Salmon", "Tofu", "Eggs", "Chickpeas", "Lentils", "Shrimp"],
-    color: "bg-[#E8E4D9] border-[#1A1A1A]/10 text-[#1A1A1A] hover:bg-[#1A1A1A]/5",
+    color: "bg-[#EFE7D4] border-[#1C1917]/10 text-[#1C1917] hover:bg-[#1C1917]/5",
   },
   {
     name: "Vegetables & Aromatics",
     items: ["Tomato", "Onion", "Garlic", "Spinach", "Potato", "Carrot", "Bell Pepper", "Broccoli", "Ginger", "Chili", "Mushroom", "Zucchini"],
-    color: "bg-[#E8E4D9] border-[#1A1A1A]/10 text-[#1A1A1A] hover:bg-[#1A1A1A]/5",
+    color: "bg-[#EFE7D4] border-[#1C1917]/10 text-[#1C1917] hover:bg-[#1C1917]/5",
   },
   {
     name: "Grains & Liquids",
     items: ["Rice", "Pasta", "Flour", "Bread", "Oats", "Soy Sauce", "Coconut Milk", "Lemon", "Lime", "Honey"],
-    color: "bg-[#E8E4D9] border-[#1A1A1A]/10 text-[#1A1A1A] hover:bg-[#1A1A1A]/5",
+    color: "bg-[#EFE7D4] border-[#1C1917]/10 text-[#1C1917] hover:bg-[#1C1917]/5",
   },
   {
     name: "Dairy & Cheese",
     items: ["Cheese", "Milk", "Yogurt", "Butter", "Heavy Cream", "Parmesan"],
-    color: "bg-[#E8E4D9] border-[#1A1A1A]/10 text-[#1A1A1A] hover:bg-[#1A1A1A]/5",
+    color: "bg-[#EFE7D4] border-[#1C1917]/10 text-[#1C1917] hover:bg-[#1C1917]/5",
   },
 ];
 
@@ -64,11 +64,11 @@ export default function IngredientSelector({ selectedIngredients, onChange }: In
   };
 
   return (
-    <div className="bg-white p-6 rounded-2xl border border-[#1A1A1A]/10 shadow-xs" id="ingredient-selector">
+    <div className="bg-white p-6 rounded-md border border-[#1C1917]/10 shadow-xs" id="ingredient-selector">
       <div className="flex justify-between items-center mb-4">
         <div>
-          <h2 className="text-lg font-serif font-bold text-[#C7522A] flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-[#C7522A]" />
+          <h2 className="text-lg font-serif font-bold text-[#8A2B35] flex items-center gap-2">
+            <Sparkles className="w-4 h-4 text-[#8A2B35]" />
             1. What's in your pantry?
           </h2>
           <p className="text-stone-500 text-[11px] uppercase tracking-wider font-semibold mt-0.5">Select or enter ingredients</p>
@@ -76,7 +76,7 @@ export default function IngredientSelector({ selectedIngredients, onChange }: In
         {selectedIngredients.length > 0 && (
           <button
             onClick={clearAll}
-            className="text-xs font-bold text-[#1A1A1A]/40 hover:text-[#C7522A] uppercase tracking-widest transition-colors cursor-pointer"
+            className="text-xs font-bold text-[#1C1917]/40 hover:text-[#8A2B35] uppercase tracking-widest transition-colors cursor-pointer"
             id="clear-ingredients-btn"
           >
             Clear All
@@ -94,7 +94,7 @@ export default function IngredientSelector({ selectedIngredients, onChange }: In
             onChange={(e) => setInputValue(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder="Add tomato, chicken, chickpea..."
-            className="w-full pl-10 pr-4 py-2.5 bg-[#F9F7F2] border border-[#1A1A1A]/10 rounded-xl text-[#1A1A1A] text-xs font-medium focus:outline-none focus:border-[#C7522A] focus:ring-1 focus:ring-[#C7522A]/20 transition-all placeholder:text-stone-400"
+            className="w-full pl-10 pr-4 py-2.5 bg-[#FAF6EC] border border-[#1C1917]/10 rounded-sm text-[#1C1917] text-xs font-medium focus:outline-none focus:border-[#8A2B35] focus:ring-1 focus:ring-[#8A2B35]/20 transition-all placeholder:text-stone-400"
             id="ingredient-search-input"
           />
         </div>
@@ -102,7 +102,7 @@ export default function IngredientSelector({ selectedIngredients, onChange }: In
           whileHover={{ scale: 1.03 }}
           whileTap={{ scale: 0.97 }}
           onClick={() => handleAdd(inputValue)}
-          className="px-4 py-2.5 bg-[#1A1A1A] hover:bg-[#C7522A] text-white rounded-xl font-bold uppercase tracking-wider text-xs transition-colors flex items-center gap-1 shrink-0 cursor-pointer"
+          className="px-4 py-2.5 bg-[#1C1917] hover:bg-[#8A2B35] text-white rounded-sm font-bold uppercase tracking-wider text-xs transition-colors flex items-center gap-1 shrink-0 cursor-pointer"
           id="add-ingredient-btn"
         >
           <Plus className="w-3.5 h-3.5" />
@@ -113,8 +113,8 @@ export default function IngredientSelector({ selectedIngredients, onChange }: In
       {/* Selected ingredients list */}
       {selectedIngredients.length > 0 ? (
         <div className="mb-6">
-          <p className="text-[10px] font-bold text-[#1A1A1A]/50 uppercase tracking-[0.15em] mb-2">My Current Pantry</p>
-          <div className="flex flex-wrap gap-2 max-h-40 overflow-y-auto p-2 bg-[#F9F7F2] rounded-xl border border-dashed border-[#1A1A1A]/10">
+          <p className="text-[10px] font-bold text-[#1C1917]/50 uppercase tracking-[0.15em] mb-2">My Current Pantry</p>
+          <div className="flex flex-wrap gap-2 max-h-40 overflow-y-auto p-2 bg-[#FAF6EC] rounded-sm border border-dashed border-[#1C1917]/10">
             <AnimatePresence>
               {selectedIngredients.map((ingredient, idx) => (
                 <motion.span
@@ -123,7 +123,7 @@ export default function IngredientSelector({ selectedIngredients, onChange }: In
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.8, y: -5 }}
                   transition={{ type: "spring", stiffness: 500, damping: 25 }}
-                  className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#C7522A] text-white font-bold text-[10px] uppercase rounded-full shadow-xs"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#8A2B35] text-white font-bold text-[10px] uppercase rounded-full shadow-xs"
                   id={`selected-ingredient-${idx}`}
                 >
                   {ingredient}
@@ -140,7 +140,7 @@ export default function IngredientSelector({ selectedIngredients, onChange }: In
           </div>
         </div>
       ) : (
-        <div className="mb-6 p-4 text-center rounded-xl border border-dashed border-[#1A1A1A]/10 bg-[#F9F7F2]">
+        <div className="mb-6 p-4 text-center rounded-sm border border-dashed border-[#1C1917]/10 bg-[#FAF6EC]">
           <p className="text-stone-400 text-xs italic">Your pantry is empty. Choose ingredients below to start!</p>
         </div>
       )}
@@ -149,7 +149,7 @@ export default function IngredientSelector({ selectedIngredients, onChange }: In
       <div className="space-y-4">
         {CATEGORIES.map((cat, catIdx) => (
           <div key={catIdx}>
-            <h4 className="text-[10px] font-bold text-[#1A1A1A]/40 uppercase tracking-[0.15em] mb-2">{cat.name}</h4>
+            <h4 className="text-[10px] font-bold text-[#1C1917]/40 uppercase tracking-[0.15em] mb-2">{cat.name}</h4>
             <div className="flex flex-wrap gap-1.5">
               {cat.items.map((item, itemIdx) => {
                 const isSelected = selectedIngredients.some(
@@ -170,9 +170,9 @@ export default function IngredientSelector({ selectedIngredients, onChange }: In
                         handleAdd(item);
                       }
                     }}
-                    className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border text-[10px] font-bold uppercase tracking-wider cursor-pointer transition-all ${
+                    className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-sm border text-[10px] font-bold uppercase tracking-wider cursor-pointer transition-all ${
                       isSelected
-                        ? "bg-[#1A1A1A] border-[#1A1A1A] text-white shadow-xs scale-95"
+                        ? "bg-[#1C1917] border-[#1C1917] text-white shadow-xs scale-95"
                         : `${cat.color}`
                     }`}
                     id={`suggested-ingredient-${cat.name.replace(/\s+/g, "-")}-${item.toLowerCase()}`}

@@ -199,7 +199,7 @@ export default function ChefGustoChat({ activeRecipe }: ChefGustoChatProps) {
     const parts = text.split(/\*\*([\s\S]*?)\*\*/g);
     return parts.map((part, index) => {
       if (index % 2 === 1) {
-        return <strong key={index} className="font-extrabold text-[#C7522A]">{part}</strong>;
+        return <strong key={index} className="font-extrabold text-[#8A2B35]">{part}</strong>;
       }
       return part;
     });
@@ -212,7 +212,7 @@ export default function ChefGustoChat({ activeRecipe }: ChefGustoChatProps) {
         whileHover={{ scale: 1.08 }}
         whileTap={{ scale: 0.92 }}
         onClick={() => setIsOpen(!isOpen)}
-        className="fixed bottom-6 right-6 z-40 bg-[#C7522A] hover:bg-[#1A1A1A] text-white p-4 rounded-full shadow-lg flex items-center justify-center cursor-pointer group transition-colors duration-350"
+        className="fixed bottom-6 right-6 z-40 bg-[#8A2B35] hover:bg-[#1C1917] text-white p-4 rounded-full shadow-lg flex items-center justify-center cursor-pointer group transition-colors duration-350"
         id="chef-gusto-toggle"
         title="Ask Chef Gusto AI"
       >
@@ -236,11 +236,11 @@ export default function ChefGustoChat({ activeRecipe }: ChefGustoChatProps) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.85, y: 40 }}
             transition={{ type: "spring", damping: 25, stiffness: 350 }}
-            className="fixed bottom-24 right-6 z-40 w-full max-w-sm md:max-w-md bg-[#F9F7F2] border border-[#1A1A1A]/15 rounded-3xl shadow-2xl flex flex-col h-[500px] md:h-[550px] overflow-hidden"
+            className="fixed bottom-24 right-6 z-40 w-full max-w-sm md:max-w-md bg-[#FAF6EC] border border-[#1C1917]/15 rounded-3xl shadow-2xl flex flex-col h-[500px] md:h-[550px] overflow-hidden"
             id="chef-gusto-panel"
           >
             {/* Header */}
-            <div className="bg-[#C7522A] text-white p-4 flex items-center justify-between shrink-0">
+            <div className="bg-[#8A2B35] text-white p-4 flex items-center justify-between shrink-0">
               <div className="flex items-center gap-2.5">
                 <div className="w-9 h-9 rounded-full bg-white/20 border border-white/30 flex items-center justify-center text-lg shadow-sm">
                   👨‍🍳
@@ -276,12 +276,12 @@ export default function ChefGustoChat({ activeRecipe }: ChefGustoChatProps) {
 
             {/* Active Context Bar if cooking */}
             {activeRecipe && (
-              <div className="bg-[#E8E4D9] px-4 py-2 text-[10px] font-bold text-stone-700 flex items-center justify-between border-b border-stone-200 shrink-0">
+              <div className="bg-[#EFE7D4] px-4 py-2 text-[10px] font-bold text-stone-700 flex items-center justify-between border-b border-stone-200 shrink-0">
                 <span className="flex items-center gap-1">
-                  <ChefHat className="w-3.5 h-3.5 text-[#C7522A]" />
+                  <ChefHat className="w-3.5 h-3.5 text-[#8A2B35]" />
                   CONTEXT: {activeRecipe.name}
                 </span>
-                <span className="px-1.5 py-0.5 bg-[#C7522A] text-white rounded text-[8px] uppercase tracking-wider font-extrabold animate-pulse">Active</span>
+                <span className="px-1.5 py-0.5 bg-[#8A2B35] text-white rounded text-[8px] uppercase tracking-wider font-extrabold animate-pulse">Active</span>
               </div>
             )}
 
@@ -298,10 +298,10 @@ export default function ChefGustoChat({ activeRecipe }: ChefGustoChatProps) {
                     className={`flex ${isGusto ? "justify-start" : "justify-end"}`}
                   >
                     <div
-                      className={`max-w-[85%] rounded-2xl px-4 py-3 shadow-xs ${
+                      className={`max-w-[85%] rounded-md px-4 py-3 shadow-xs ${
                         isGusto
-                          ? "bg-white border border-[#1A1A1A]/5 text-stone-800 rounded-tl-none font-serif italic"
-                          : "bg-[#1A1A1A] text-white rounded-tr-none font-sans"
+                          ? "bg-white border border-[#1C1917]/5 text-stone-800 rounded-tl-none font-serif italic"
+                          : "bg-[#1C1917] text-white rounded-tr-none font-sans"
                       }`}
                     >
                       {isGusto ? (
@@ -323,22 +323,22 @@ export default function ChefGustoChat({ activeRecipe }: ChefGustoChatProps) {
 
               {isTyping && (
                 <div className="flex justify-start">
-                  <div className="bg-white border border-[#1A1A1A]/5 rounded-2xl rounded-tl-none px-4 py-3 flex items-center gap-1.5 text-stone-500 font-serif italic text-xs shadow-xs">
+                  <div className="bg-white border border-[#1C1917]/5 rounded-md rounded-tl-none px-4 py-3 flex items-center gap-1.5 text-stone-500 font-serif italic text-xs shadow-xs">
                     <div className="flex gap-1">
                       <motion.span 
                         animate={{ y: [0, -6, 0] }}
                         transition={{ repeat: Infinity, duration: 0.6, delay: 0 }}
-                        className="w-1.5 h-1.5 bg-[#C7522A] rounded-full" 
+                        className="w-1.5 h-1.5 bg-[#8A2B35] rounded-full" 
                       />
                       <motion.span 
                         animate={{ y: [0, -6, 0] }}
                         transition={{ repeat: Infinity, duration: 0.6, delay: 0.15 }}
-                        className="w-1.5 h-1.5 bg-[#C7522A] rounded-full" 
+                        className="w-1.5 h-1.5 bg-[#8A2B35] rounded-full" 
                       />
                       <motion.span 
                         animate={{ y: [0, -6, 0] }}
                         transition={{ repeat: Infinity, duration: 0.6, delay: 0.3 }}
-                        className="w-1.5 h-1.5 bg-[#C7522A] rounded-full" 
+                        className="w-1.5 h-1.5 bg-[#8A2B35] rounded-full" 
                       />
                     </div>
                     <span className="ml-1">Chef Gusto is tasting the flavor...</span>
@@ -350,7 +350,7 @@ export default function ChefGustoChat({ activeRecipe }: ChefGustoChatProps) {
                 <motion.div 
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="p-3 bg-rose-50 border border-rose-100 rounded-xl flex items-start gap-2 text-rose-800 text-[11px]"
+                  className="p-3 bg-rose-50 border border-rose-100 rounded-sm flex items-start gap-2 text-rose-800 text-[11px]"
                 >
                   <AlertCircle className="w-4 h-4 shrink-0 text-rose-500 mt-0.5" />
                   <div>
@@ -370,7 +370,7 @@ export default function ChefGustoChat({ activeRecipe }: ChefGustoChatProps) {
             </div>
 
             {/* Quick Suggestions Chips */}
-            <div className="px-4 py-2 border-t border-[#1A1A1A]/5 bg-[#F9F7F2]/50 space-x-1.5 overflow-x-auto whitespace-nowrap shrink-0 scrollbar-none flex items-center">
+            <div className="px-4 py-2 border-t border-[#1C1917]/5 bg-[#FAF6EC]/50 space-x-1.5 overflow-x-auto whitespace-nowrap shrink-0 scrollbar-none flex items-center">
               <HelpCircle className="w-3.5 h-3.5 text-stone-400 shrink-0" />
               {QUICK_SUGGESTIONS.map((sug, idx) => (
                 <motion.button
@@ -378,7 +378,7 @@ export default function ChefGustoChat({ activeRecipe }: ChefGustoChatProps) {
                   whileHover={{ scale: 1.05, y: -0.5 }}
                   whileTap={{ scale: 0.95 }}
                   onClick={() => handleSendMessage(sug)}
-                  className="px-2.5 py-1 bg-white border border-[#1A1A1A]/10 hover:border-[#C7522A] hover:text-[#C7522A] rounded-full text-[10px] font-bold text-stone-600 cursor-pointer transition-all shrink-0 inline-block"
+                  className="px-2.5 py-1 bg-white border border-[#1C1917]/10 hover:border-[#8A2B35] hover:text-[#8A2B35] rounded-full text-[10px] font-bold text-stone-600 cursor-pointer transition-all shrink-0 inline-block"
                 >
                   {sug}
                 </motion.button>
@@ -388,7 +388,7 @@ export default function ChefGustoChat({ activeRecipe }: ChefGustoChatProps) {
             {/* Form Input */}
             <form
               onSubmit={handleFormSubmit}
-              className="p-3 bg-white border-t border-[#1A1A1A]/15 flex items-center gap-2 shrink-0"
+              className="p-3 bg-white border-t border-[#1C1917]/15 flex items-center gap-2 shrink-0"
             >
               <input
                 type="text"
@@ -396,7 +396,7 @@ export default function ChefGustoChat({ activeRecipe }: ChefGustoChatProps) {
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask Chef Gusto (e.g. substitution, step help...)"
                 disabled={isTyping}
-                className="flex-1 px-3.5 py-2 border border-[#1A1A1A]/10 focus:outline-none focus:border-[#C7522A] rounded-xl text-xs bg-[#F9F7F2]/40"
+                className="flex-1 px-3.5 py-2 border border-[#1C1917]/10 focus:outline-none focus:border-[#8A2B35] rounded-sm text-xs bg-[#FAF6EC]/40"
                 id="chef-chat-input"
               />
               <motion.button
@@ -404,7 +404,7 @@ export default function ChefGustoChat({ activeRecipe }: ChefGustoChatProps) {
                 whileTap={{ scale: 0.95 }}
                 type="submit"
                 disabled={!input.trim() || isTyping}
-                className="p-2.5 bg-[#C7522A] hover:bg-[#1A1A1A] disabled:bg-stone-200 text-white rounded-xl transition-all cursor-pointer flex items-center justify-center shrink-0 shadow-xs"
+                className="p-2.5 bg-[#8A2B35] hover:bg-[#1C1917] disabled:bg-stone-200 text-white rounded-sm transition-all cursor-pointer flex items-center justify-center shrink-0 shadow-xs"
                 id="chef-chat-submit"
               >
                 <Send className="w-3.5 h-3.5" />

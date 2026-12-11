@@ -1,1 +1,47 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600;1,700&display=swap");
 @import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-script: "Cormorant Garamond", Georgia, serif;
+  --color-gold: #B08D4C;
+  --color-gold-light: #D4B26A;
+  --color-ink: #1C1917;
+  --color-paper: #FAF6EC;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: #FAF6EC;
+  background-image:
+    radial-gradient(circle at 20% 0%, rgba(176, 141, 76, 0.07), transparent 40%),
+    radial-gradient(circle at 100% 100%, rgba(138, 43, 53, 0.05), transparent 45%);
+  background-attachment: fixed;
+}
+
+/* Gilded ornamental divider */
+.ornament {
+  display: flex; align-items: center; gap: 1rem; color: #B08D4C;
+}
+.ornament::before, .ornament::after {
+  content: ""; flex: 1; height: 1px;
+  background: linear-gradient(90deg, transparent, #B08D4C 50%, transparent);
+}
+
+/* Drop cap for cookbook-style intros */
+.drop-cap::first-letter {
+  font-family: "Playfair Display", serif;
+  float: left; font-size: 3.4rem; line-height: 0.85;
+  padding: 0.3rem 0.5rem 0 0; color: #8A2B35; font-weight: 700;
+}
+
+/* Gold foil text */
+.gold-text {
+  background: linear-gradient(135deg, #8F6B2E, #D4B26A 45%, #A47E3B 70%, #D9BC7C);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: #B08D4C55; border-radius: 8px; }

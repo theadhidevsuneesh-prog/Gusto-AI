@@ -262,61 +262,56 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F9F7F2] text-[#1A1A1A] font-sans antialiased flex flex-col selection:bg-[#C7522A]/10 selection:text-[#C7522A]" id="app-root">
+    <div className="min-h-screen bg-[#FAF6EC] text-[#1C1917] font-sans antialiased flex flex-col selection:bg-[#8A2B35]/10 selection:text-[#8A2B35]" id="app-root">
       
-      {/* Branded Global Header */}
-      <header className="border-b border-[#1A1A1A]/10 px-6 md:px-12 py-5 bg-white/40 backdrop-blur-md sticky top-0 z-40" id="global-header">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex items-baseline gap-2.5">
-            <h1 className="text-3xl font-serif italic font-bold tracking-tight text-[#C7522A]">Gusto.AI</h1>
-            <span className="text-[10px] uppercase tracking-[0.2em] font-semibold text-[#1A1A1A]/50">The Global Pantry</span>
+      {/* Cookbook Masthead */}
+      <header className="border-b border-gold/40 px-6 md:px-12 pt-6 pb-4 bg-[#FAF6EC]/90 backdrop-blur-md sticky top-0 z-40" id="global-header">
+        <div className="max-w-7xl mx-auto flex flex-col items-center gap-4">
+          <div className="text-center">
+            <p className="text-[9px] uppercase tracking-[0.5em] font-semibold text-gold">Est. MMXXVI · Collector's Edition</p>
+            <h1 className="text-4xl md:text-5xl font-serif font-bold tracking-tight text-[#1C1917] leading-none mt-1">
+              Gusto<span className="text-[#8A2B35] italic">.</span><span className="italic font-medium">AI</span>
+            </h1>
+            <p className="text-[10px] uppercase tracking-[0.35em] font-medium text-[#1C1917]/50 mt-1.5">The Chef's Global Cookbook</p>
           </div>
 
-          <div className="flex items-center gap-1 bg-stone-100 p-1 rounded-xl" id="nav-tabs">
-            <motion.button
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
-              onClick={() => setActiveTab("explore")}
-              className={`px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
-                activeTab === "explore"
-                  ? "bg-white text-[#C7522A] shadow-xs"
-                  : "text-stone-500 hover:text-[#1A1A1A]"
-              }`}
-              id="tab-explore"
-            >
-              Explore Matches
-            </motion.button>
-            <motion.button
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
-              onClick={() => setActiveTab("favorites")}
-              className={`px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center gap-1.5 ${
-                activeTab === "favorites"
-                  ? "bg-white text-[#C7522A] shadow-xs"
-                  : "text-stone-500 hover:text-[#1A1A1A]"
-              }`}
-              id="tab-favorites"
-            >
-              <Heart className="w-3.5 h-3.5 fill-current" />
-              Saved ({favorites.length})
-            </motion.button>
-            <motion.button
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
-              onClick={() => setActiveTab("planner")}
-              className={`px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center gap-1.5 ${
-                activeTab === "planner"
-                  ? "bg-white text-[#C7522A] shadow-xs"
-                  : "text-stone-500 hover:text-[#1A1A1A]"
-              }`}
-              id="tab-planner"
-            >
-              <Calendar className="w-3.5 h-3.5" />
-              Meal Planner
-            </motion.button>
-          </div>
+          <nav className="flex items-center gap-1 border-y border-gold/40 py-1.5 w-full max-w-xl justify-center" id="nav-tabs">
+            {([
+              ["explore", "Chapters", null],
+              ["favorites", `Collection (${favorites.length})`, Heart],
+              ["planner", "Menu Planner", Calendar],
+            ] as const).map(([key, label, Icon]) => (
+              <button
+                key={key}
+                onClick={() => setActiveTab(key)}
+                className={`px-5 py-2 text-[11px] font-semibold uppercase tracking-[0.25em] transition-all cursor-pointer flex items-center gap-1.5 border-b-2 ${
+                  activeTab === key
+                    ? "text-[#8A2B35] border-[#8A2B35]"
+                    : "text-stone-500 border-transparent hover:text-[#1C1917]"
+                }`}
+                id={`tab-${key}`}
+              >
+                {Icon && <Icon className="w-3.5 h-3.5" />}
+                {label}
+              </button>
+            ))}
+          </nav>
         </div>
       </header>
+
+      {/* Cover Hero */}
+      <section className="px-6 md:px-12 pt-12 pb-2" id="cover-hero">
+        <div className="max-w-4xl mx-auto text-center">
+          <div className="ornament mb-6 text-xs tracking-[0.4em] uppercase font-semibold"><ChefHat className="w-5 h-5" /></div>
+          <h2 className="text-5xl md:text-7xl font-serif font-bold leading-[1.05] text-[#1C1917]">
+            Recipes with <span className="italic gold-text">Provenance</span>,<br />Crafted with Craft.
+          </h2>
+          <p className="mt-6 font-script text-xl md:text-2xl italic text-stone-600 max-w-2xl mx-auto leading-relaxed">
+            An heirloom-quality collection of the world's great dishes, matched to what's in your kitchen and annotated with the history behind every plate.
+          </p>
+          <div className="ornament mt-8 text-[10px] tracking-[0.4em] uppercase">◆</div>
+        </div>
+      </section>
 
       {/* Main Workspace Layout */}
       <main className="flex-1 max-w-7xl w-full mx-auto p-6 md:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 overflow-hidden" id="main-workspace">
@@ -337,32 +332,32 @@ export default function App() {
           />
 
           {/* Action Trigger Box */}
-          <div className="bg-[#E8E4D9] p-6 rounded-2xl border border-[#1A1A1A]/5 flex flex-col gap-4">
+          <div className="bg-[#EFE7D4] p-6 rounded-md border border-[#1C1917]/5 flex flex-col gap-4">
             <p className="text-xs leading-relaxed italic font-serif text-stone-700">
               "Tell Gusto.AI what's in your cupboard, and our culinary engine will trace your ingredients to authentic, traditional dishes cooked in households across the world."
             </p>
             
             <motion.button
-              whileHover={{ scale: 1.03, boxShadow: "0 10px 15px -3px rgba(199, 82, 42, 0.3)" }}
+              whileHover={{ scale: 1.03, boxShadow: "0 10px 15px -3px rgba(138, 43, 53, 0.3)" }}
               whileTap={{ scale: 0.97 }}
               onClick={handleGenerateRecipes}
               disabled={loading || selectedIngredients.length === 0}
-              className={`w-full py-3.5 px-6 rounded-xl text-xs font-bold uppercase tracking-widest text-white shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer ${
+              className={`w-full py-3.5 px-6 rounded-sm text-xs font-bold uppercase tracking-widest text-white shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer ${
                 loading 
                   ? "bg-stone-400 cursor-not-allowed" 
-                  : "bg-[#C7522A] hover:bg-[#b0431f]"
+                  : "bg-[#8A2B35] hover:bg-[#6E1F28]"
               }`}
               id="generate-recipes-btn"
             >
               {loading ? (
                 <>
                   <RefreshCw className="w-4 h-4 animate-spin" />
-                  Brewing Cultural Recipes...
+                  Plating your recipes...
                 </>
               ) : (
                 <>
-                  <Sparkles className="w-4 h-4 fill-current text-amber-200" />
-                  Find Global Recipes
+                  <Sparkles className="w-4 h-4 fill-current text-[#D4B26A]" />
+                  Compose My Recipes
                 </>
               )}
             </motion.button>
@@ -370,7 +365,7 @@ export default function App() {
 
           {/* Prompt status feedback */}
           {error && (
-            <div className="p-4 bg-rose-50 border border-rose-100 text-rose-800 rounded-2xl flex gap-3 text-xs" id="error-banner">
+            <div className="p-4 bg-rose-50 border border-rose-100 text-rose-800 rounded-md flex gap-3 text-xs" id="error-banner">
               <AlertCircle className="w-5 h-5 shrink-0 text-rose-600" />
               <div>
                 <p className="font-bold">Culinary Connection Alert</p>
@@ -395,21 +390,21 @@ export default function App() {
                 className="flex-1 flex flex-col gap-6"
                 id="explore-panel"
               >
-                <div className="flex flex-col md:flex-row md:items-end justify-between gap-2 border-b border-[#1A1A1A]/10 pb-4">
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-2 border-b border-[#1C1917]/10 pb-4">
                   <div>
-                    <h3 className="text-4xl md:text-5xl font-serif italic tracking-tighter text-[#1A1A1A]">Curated Matches</h3>
+                    <h3 className="text-4xl md:text-5xl font-serif italic tracking-tighter text-[#1C1917]">Today's Chapter</h3>
                     <p className="text-xs font-medium text-stone-500 mt-1">
                       Authentic regional recipes that highlight the ingredients you have on hand.
                     </p>
                   </div>
                   <p className="text-[10px] font-bold uppercase tracking-widest text-stone-400 shrink-0">
-                    {recipes.length} Global Recommendations Found
+                    {recipes.length} Recipes Presented
                   </p>
                 </div>
 
                 {/* Instant-Load Cache Banner */}
                 {recipeSource === "cached" && (
-                  <div className="p-3.5 bg-emerald-50 border border-emerald-100 text-emerald-800 rounded-2xl flex items-center gap-2.5 text-xs animate-in fade-in duration-300" id="cache-indicator">
+                  <div className="p-3.5 bg-emerald-50 border border-emerald-100 text-emerald-800 rounded-md flex items-center gap-2.5 text-xs animate-in fade-in duration-300" id="cache-indicator">
                     <span className="w-2 h-2 bg-emerald-500 rounded-full animate-ping" />
                     <div>
                       <span className="font-bold uppercase tracking-wider text-[9px] bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded mr-2">Instant Cache Hit</span>
@@ -420,10 +415,10 @@ export default function App() {
 
                 {/* Graceful Connection Fallback Banner */}
                 {recipeSource === "fallback" && (
-                  <div className="p-4 bg-[#F9F7F2] border border-[#C7522A]/20 text-[#C7522A] rounded-2xl flex gap-3 text-xs animate-in slide-in-from-top-2 duration-300" id="fallback-indicator">
-                    <Info className="w-5 h-5 shrink-0 text-[#C7522A]" />
+                  <div className="p-4 bg-[#FAF6EC] border border-[#8A2B35]/20 text-[#8A2B35] rounded-md flex gap-3 text-xs animate-in slide-in-from-top-2 duration-300" id="fallback-indicator">
+                    <Info className="w-5 h-5 shrink-0 text-[#8A2B35]" />
                     <div>
-                      <span className="font-bold uppercase tracking-wider text-[9px] bg-[#C7522A] text-white px-2 py-0.5 rounded mr-2 inline-block mb-1">Localized Recipe Matcher</span>
+                      <span className="font-bold uppercase tracking-wider text-[9px] bg-[#8A2B35] text-white px-2 py-0.5 rounded mr-2 inline-block mb-1">Localized Recipe Matcher</span>
                       <p className="text-stone-700 font-semibold leading-relaxed">
                         To provide instant speed and protect against API connection or rate-limit lag, we've dynamically extracted our high-fidelity, hand-crafted global classics matching your ingredients catalog.
                       </p>
@@ -433,8 +428,8 @@ export default function App() {
 
                 {loading ? (
                   <div className="flex-1 flex flex-col items-center justify-center py-20 text-center" id="recipe-loading">
-                    <div className="w-16 h-16 rounded-full border-4 border-dashed border-[#C7522A] animate-spin flex items-center justify-center mb-6">
-                      <ChefHat className="w-8 h-8 text-[#C7522A] animate-pulse" />
+                    <div className="w-16 h-16 rounded-full border-4 border-dashed border-[#8A2B35] animate-spin flex items-center justify-center mb-6">
+                      <ChefHat className="w-8 h-8 text-[#8A2B35] animate-pulse" />
                     </div>
                     <h4 className="text-xl font-serif italic font-bold text-stone-800">Tracing global trade routes...</h4>
                     <p className="text-stone-500 text-xs max-w-sm mt-2 leading-relaxed">
@@ -455,20 +450,20 @@ export default function App() {
                     ))}
                   </div>
                 ) : (
-                  <div className="flex-1 text-center py-16 bg-white rounded-2xl border border-[#1A1A1A]/5 p-8" id="empty-recipes">
+                  <div className="flex-1 text-center py-16 bg-white rounded-md border border-[#1C1917]/5 p-8" id="empty-recipes">
                     <p className="text-stone-400 text-sm mb-4">No culinary routes matched your pantry ingredients. Try adding basic staples like Onion, Tomato, Garlic, Rice, or Chicken.</p>
                   </div>
                 )}
 
                 {/* Global Dishes Section */}
                 {!loading && allPossibleDishes.length > 0 && (
-                  <div className="mt-8 border-t border-[#1A1A1A]/10 pt-8 animate-in fade-in slide-in-from-bottom-3 duration-500" id="global-dishes-section">
+                  <div className="mt-8 border-t border-[#1C1917]/10 pt-8 animate-in fade-in slide-in-from-bottom-3 duration-500" id="global-dishes-section">
                     <div className="flex items-center gap-2.5 mb-5">
-                      <div className="p-1.5 bg-[#C7522A]/15 text-[#C7522A] rounded-lg">
+                      <div className="p-1.5 bg-[#8A2B35]/15 text-[#8A2B35] rounded-lg">
                         <Globe className="w-5 h-5" />
                       </div>
                       <div>
-                        <h4 className="font-serif italic font-bold text-xl text-[#1A1A1A]">Other Global Masterpieces Possible</h4>
+                        <h4 className="font-serif italic font-bold text-xl text-[#1C1917]">Further Masterpieces Within Reach</h4>
                         <p className="text-[11px] text-stone-500 mt-0.5">Famous dishes from various cultures that can be crafted with your pantry ingredients.</p>
                       </div>
                     </div>
@@ -481,18 +476,18 @@ export default function App() {
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ delay: dIdx * 0.05 }}
                           whileHover={{ scale: 1.02, translateY: -2 }}
-                          className="bg-white hover:bg-[#F9F7F2]/40 border border-[#1A1A1A]/5 hover:border-[#C7522A]/30 rounded-2xl p-4 flex flex-col justify-between transition-all duration-300 shadow-[0_2px_8px_-3px_rgba(0,0,0,0.05)]"
+                          className="bg-white hover:bg-[#FAF6EC]/40 border border-[#1C1917]/5 hover:border-[#8A2B35]/30 rounded-md p-4 flex flex-col justify-between transition-all duration-300 shadow-[0_2px_8px_-3px_rgba(0,0,0,0.05)]"
                         >
                           <div>
                             <div className="flex items-start justify-between gap-2">
                               <h5 className="font-serif font-black text-stone-900 text-sm">{dish.name}</h5>
-                              <span className="px-2 py-0.5 bg-[#1A1A1A]/5 text-stone-600 rounded-full text-[9px] font-bold shrink-0 uppercase tracking-wider">
+                              <span className="px-2 py-0.5 bg-[#1C1917]/5 text-stone-600 rounded-full text-[9px] font-bold shrink-0 uppercase tracking-wider">
                                 {dish.origin}
                               </span>
                             </div>
                             <p className="text-stone-500 text-[11px] leading-relaxed mt-2">{dish.description}</p>
                           </div>
-                          <div className="flex items-center gap-1 mt-3.5 text-[10px] font-bold text-[#C7522A] cursor-pointer group hover:underline"
+                          <div className="flex items-center gap-1 mt-3.5 text-[10px] font-bold text-[#8A2B35] cursor-pointer group hover:underline"
                                onClick={() => {
                                  const toggleBtn = document.getElementById("chef-gusto-toggle");
                                  if (toggleBtn) {
@@ -536,9 +531,9 @@ export default function App() {
                 className="flex-1 flex flex-col gap-6"
                 id="favorites-panel"
               >
-                <div className="flex flex-col md:flex-row md:items-end justify-between gap-2 border-b border-[#1A1A1A]/10 pb-4">
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-2 border-b border-[#1C1917]/10 pb-4">
                   <div>
-                    <h3 className="text-4xl md:text-5xl font-serif italic tracking-tighter text-[#1A1A1A]">My Culinary Library</h3>
+                    <h3 className="text-4xl md:text-5xl font-serif italic tracking-tighter text-[#1C1917]">The Private Collection</h3>
                     <p className="text-xs font-medium text-stone-500 mt-1">
                       Your personal vault of authentic global dishes and regional secrets.
                     </p>
@@ -562,7 +557,7 @@ export default function App() {
                     ))}
                   </div>
                 ) : (
-                  <div className="text-center py-20 bg-white/60 border border-[#1A1A1A]/10 rounded-2xl p-8" id="empty-favorites">
+                  <div className="text-center py-20 bg-white/60 border border-[#1C1917]/10 rounded-md p-8" id="empty-favorites">
                     <Heart className="w-12 h-12 text-stone-300 mx-auto mb-4" />
                     <h4 className="font-serif italic text-lg font-bold text-stone-700">Your library is currently empty</h4>
                     <p className="text-stone-400 text-xs max-w-sm mx-auto mt-1 leading-relaxed">
@@ -584,9 +579,9 @@ export default function App() {
                 className="flex-1 flex flex-col gap-6"
                 id="planner-panel"
               >
-                <div className="flex flex-col md:flex-row md:items-end justify-between gap-2 border-b border-[#1A1A1A]/10 pb-4">
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-2 border-b border-[#1C1917]/10 pb-4">
                   <div>
-                    <h3 className="text-4xl md:text-5xl font-serif italic tracking-tighter text-[#1A1A1A]">Weekly Menu</h3>
+                    <h3 className="text-4xl md:text-5xl font-serif italic tracking-tighter text-[#1C1917]">The Week's Menu</h3>
                     <p className="text-xs font-medium text-stone-500 mt-1">
                       Design a beautifully balanced global menu for the days ahead.
                     </p>
@@ -605,9 +600,9 @@ export default function App() {
 
                 <div className="space-y-4 max-h-[70vh] overflow-y-auto pr-1" id="planner-days">
                   {Object.keys(mealPlan).map((day) => (
-                    <div key={day} className="bg-white border border-[#1A1A1A]/10 rounded-2xl p-5 flex flex-col md:flex-row gap-4 justify-between items-start md:items-center" id={`planner-day-${day}`}>
+                    <div key={day} className="bg-white border border-[#1C1917]/10 rounded-md p-5 flex flex-col md:flex-row gap-4 justify-between items-start md:items-center" id={`planner-day-${day}`}>
                       <div className="w-28 shrink-0">
-                        <h4 className="font-serif font-black text-lg text-[#C7522A]">{day}</h4>
+                        <h4 className="font-serif font-black text-lg text-[#8A2B35]">{day}</h4>
                         <p className="text-[10px] uppercase font-bold text-stone-400 tracking-wider">
                           {mealPlan[day].length} planned
                         </p>
@@ -618,7 +613,7 @@ export default function App() {
                           mealPlan[day].map((recipe) => (
                             <div 
                               key={recipe.id}
-                              className="inline-flex items-center gap-2 pl-3 pr-2 py-1.5 bg-stone-50 hover:bg-stone-100 border border-stone-200 rounded-xl transition-colors text-xs"
+                              className="inline-flex items-center gap-2 pl-3 pr-2 py-1.5 bg-stone-50 hover:bg-stone-100 border border-stone-200 rounded-sm transition-colors text-xs"
                               id={`planner-recipe-${recipe.id}`}
                             >
                               <span className="font-medium text-stone-800">{recipe.name}</span>
@@ -648,31 +643,19 @@ export default function App() {
 
       </main>
 
-      {/* Global Interactive Bottom Banner (Artistic Insight bar) */}
-      <footer className="bg-[#1A1A1A] text-white py-6 px-6 md:px-12 mt-auto border-t border-white/5 shrink-0" id="global-footer">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center gap-8 md:gap-12 justify-between">
-          <div className="flex flex-col flex-1">
-            <span className="text-[9px] uppercase tracking-[0.2em] text-[#C7522A] font-bold">Global Culinary Trade</span>
-            <p className="text-xs text-stone-300 mt-1 font-serif italic max-w-xl">
-              "The history of food is the history of human migration. Spices like cumin, seeds like chickpeas, and nightshades like tomatoes travelled via ancient Silk Road pathways to create the global flavors we relish today."
-            </p>
-          </div>
-          <div className="hidden md:block h-10 w-[1px] bg-white/10 shrink-0"></div>
-          <div className="flex flex-col flex-1">
-            <span className="text-[9px] uppercase tracking-[0.2em] text-[#C7522A] font-bold">Micro Nutritional Guidance</span>
-            <p className="text-xs text-stone-300 mt-1 font-sans">
-              Balanced fiber intake, clean plant-based pulses, and moderate healthy cooking oils form the golden core of the Blue Zone Mediterranean diet.
-            </p>
-          </div>
-          <div className="hidden md:block h-10 w-[1px] bg-white/10 shrink-0"></div>
-          <div className="flex flex-col shrink-0">
-            <span className="text-[9px] uppercase tracking-[0.2em] text-[#C7522A] font-bold">Curator & Developer</span>
-            <p className="text-xs text-stone-100 font-semibold mt-1">
-              Adhidev Suneesh
-            </p>
-            <p className="text-[10px] text-stone-400 font-mono mt-0.5">
-              theadhidevsuneesh@gmail.com
-            </p>
+      {/* Colophon */}
+      <footer className="bg-[#1C1917] text-white py-12 px-6 md:px-12 mt-16 border-t-4 border-gold shrink-0" id="global-footer">
+        <div className="max-w-5xl mx-auto text-center">
+          <ChefHat className="w-8 h-8 mx-auto text-gold-light" />
+          <h3 className="font-serif text-3xl mt-3 italic">Gusto<span className="text-gold-light">.</span>AI</h3>
+          <p className="font-script italic text-xl text-stone-300 mt-5 max-w-2xl mx-auto leading-relaxed">
+            "The history of food is the history of human migration. Spices, seeds and nightshades travelled the old Silk Roads to create the flavours we cherish today."
+          </p>
+          <div className="ornament my-8 text-xs">◆</div>
+          <div className="flex flex-col md:flex-row justify-center items-center gap-3 md:gap-10 text-[10px] uppercase tracking-[0.3em] text-stone-400">
+            <span>Curated &amp; Developed by <span className="text-gold-light font-semibold">Adhidev Suneesh</span></span>
+            <span className="hidden md:inline text-gold/50">|</span>
+            <span className="font-mono normal-case tracking-normal">theadhidevsuneesh@gmail.com</span>
           </div>
         </div>
       </footer>
