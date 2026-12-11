@@ -1,6 +1,5 @@
 import express from "express";
 import path from "path";
-import { createServer as createViteServer } from "vite";
 import { GoogleGenAI, Type } from "@google/genai";
 import dotenv from "dotenv";
 
@@ -1315,7 +1314,7 @@ function getFallbackRecipes(userIngredients: string[], dietary: string[], cuisin
   return finalRecipes;
 }
 
-async function startServer() {
+export function createApp() {
   const app = express();
   app.use(express.json());
 
@@ -1327,8 +1326,6 @@ async function startServer() {
     }
     next();
   });
-
-  const PORT = 3000;
 
   // API Route for recipe generation
   app.post("/api/recipes/generate", async (req, res) => {
@@ -1593,16 +1590,17 @@ Keep your responses friendly, concise, highly informative, and easy to read. Str
       // Helper for recipe-specific detail formatting
       const rName = contextRecipe ? `**${contextRecipe.name}**` : "";
       
+      const hasWord = (...words: string[]) => words.some((w) => new RegExp("\\b" + w + "\\b", "i").test(lowerMsg));
       const isSubstitution = lowerMsg.includes("substitute") || lowerMsg.includes("instead of") || lowerMsg.includes("replace") || lowerMsg.includes("swap") || lowerMsg.includes("alternative") || lowerMsg.includes("allergy") || lowerMsg.includes("allergic");
       const isSteps = lowerMsg.includes("step") || lowerMsg.includes("instruction") || lowerMsg.includes("how to make") || lowerMsg.includes("how to cook") || lowerMsg.includes("direction") || lowerMsg.includes("recipe") || lowerMsg.includes("preparation") || lowerMsg.includes("method") || lowerMsg.includes("cook");
-      const isPairing = lowerMsg.includes("pair") || lowerMsg.includes("side dish") || lowerMsg.includes("side") || lowerMsg.includes("serve with") || lowerMsg.includes("drink") || lowerMsg.includes("beverage") || lowerMsg.includes("wine") || lowerMsg.includes("bread") || lowerMsg.includes("accompaniment");
-      const isNutrition = lowerMsg.includes("nutrition") || lowerMsg.includes("healthy") || lowerMsg.includes("calorie") || lowerMsg.includes("diet") || lowerMsg.includes("protein") || lowerMsg.includes("carb") || lowerMsg.includes("fat") || lowerMsg.includes("fiber") || lowerMsg.includes("fit");
+      const isPairing = hasWord("pair", "pairs", "pairing", "side dish", "sides?", "serve with", "drinks?", "beverage", "wine", "accompaniments?", "goes with", "go with");
+      const isNutrition = hasWord("nutrition", "nutritional", "healthy", "healthier", "calories?", "diet", "protein", "carbs?", "carbohydrates?", "fat", "fiber", "macros?");
       const isTrivia = lowerMsg.includes("trivia") || lowerMsg.includes("fact") || lowerMsg.includes("history") || lowerMsg.includes("origin") || lowerMsg.includes("culture") || lowerMsg.includes("story") || lowerMsg.includes("background") || lowerMsg.includes("where from") || lowerMsg.includes("traditional");
       const isProTips = lowerMsg.includes("pro tip") || lowerMsg.includes("tip") || lowerMsg.includes("secret") || lowerMsg.includes("advice") || lowerMsg.includes("chef tip") || lowerMsg.includes("taste better") || lowerMsg.includes("improve");
-      const isGreeting = lowerMsg.includes("hello") || lowerMsg.includes("hi") || lowerMsg.includes("hey") || lowerMsg.includes("gusto") || lowerMsg.includes("salutation") || lowerMsg.includes("morning") || lowerMsg.includes("evening") || lowerMsg.includes("who are you") || lowerMsg.includes("your name") || lowerMsg.includes("about yourself");
+      const isGreeting = hasWord("hello", "hi", "hey", "heya", "gusto", "salutations?", "morning", "evening", "namaste", "hola") || lowerMsg.includes("who are you") || lowerMsg.includes("your name") || lowerMsg.includes("about yourself");
       const isSmallTalk = lowerMsg.includes("how are you") || lowerMsg.includes("how is it going") || lowerMsg.includes("doing well") || lowerMsg.includes("how's it going");
-      const isThankYou = lowerMsg.includes("thank") || lowerMsg.includes("thanks") || lowerMsg.includes("awesome") || lowerMsg.includes("great") || lowerMsg.includes("cool") || lowerMsg.includes("excellent");
-      const isSpicyAdjustment = lowerMsg.includes("spicy") || lowerMsg.includes("spice") || lowerMsg.includes("hot") || lowerMsg.includes("chili") || lowerMsg.includes("chilies") || lowerMsg.includes("pepper");
+      const isThankYou = hasWord("thanks?", "thank", "awesome", "great", "cool", "excellent", "perfect", "wonderful");
+      const isSpicyAdjustment = hasWord("spicy", "spicier", "spice", "spices", "hot", "hotter", "heat", "chili", "chilies", "chilli", "mild", "milder");
 
       // Specific ingredient checking
       let specificIngredientSub = "";
@@ -1623,6 +1621,28 @@ Keep your responses friendly, concise, highly informative, and easy to read. Str
       } else if (lowerMsg.includes("garlic") || lowerMsg.includes("onion")) {
         specificIngredientSub = "If you have a sensitivity or lack garlic/onions, you can use **asafoetida (hing)** powder (just a tiny pinch fried in oil mimics onion-garlic flavor perfectly!), chopped **chives**, or the green parts of **scallions/spring onions**.";
       }
+
+
+      // Kitchen knowledge base: real answers for the most common cooking questions when the AI model is offline
+      const KITCHEN_KB: { keys: string[]; answer: string }[] = [
+        { keys: ["rice"], answer: "**Fluffy rice, every time:**\n\n* **Rinse** the grains in cold water until it runs almost clear — that removes the surface starch that makes rice gummy.\n* **Ratio**: 1 cup long-grain white rice to 1½ cups water (basmati: 1 to 1¼; jasmine: 1 to 1⅓).\n* Bring to a boil, then **lower to the gentlest simmer, cover tightly** and cook 12–15 minutes. Never lift the lid.\n* **Rest** off the heat, covered, for 10 minutes, then fluff with a fork.\n\nA knob of butter or a drizzle of oil in the pot adds shine and keeps the grains separate." },
+        { keys: ["pasta", "spaghetti", "noodle", "noodles"], answer: "**Perfect pasta:**\n\n* Use a **large pot** — roughly 1 litre of water per 100 g of pasta — and salt it generously (it should taste like a mild sea).\n* Add pasta only to **rapidly boiling** water and stir in the first minute so it doesn't clump.\n* Cook 1 minute **less than the packet** says, then finish it in the sauce.\n* **Save a cup of pasta water** — its starch makes the sauce silky and glossy.\n* Never rinse pasta (unless for a cold salad)." },
+        { keys: ["egg", "eggs", "omelette", "omelet", "boil an egg", "poach"], answer: "**Eggs, done properly:**\n\n* **Soft-boiled**: lower cold-from-fridge eggs into boiling water for 6½ minutes, then straight into ice water.\n* **Hard-boiled**: 10–11 minutes, then ice water — this prevents the grey ring and makes peeling easy.\n* **Scrambled**: low heat, constant gentle stirring, and pull them off while still slightly wet — they finish cooking on the plate.\n* **Fried**: a hot pan, a little butter, and a lid for 30 seconds to set the whites." },
+        { keys: ["steak", "sear", "searing", "browning", "crust"], answer: "**For a golden, restaurant-style sear:**\n\n* **Pat the surface completely dry** — moisture is the enemy of browning.\n* Use a **very hot, heavy pan** (cast iron is ideal) with a high-smoke-point oil.\n* **Don't overcrowd** the pan and **don't move the food** for the first 2–3 minutes — let the crust form and release naturally.\n* Season with salt just before cooking, and **rest the meat** for 5 minutes afterwards so the juices redistribute." },
+        { keys: ["chicken"], answer: "**Juicy chicken:**\n\n* **Salt it ahead** — even 30 minutes (ideally overnight, uncovered in the fridge) seasons it deeply and keeps it moist.\n* Bring it to room temperature before cooking, and pat the skin dry for crispness.\n* Cook to **74°C / 165°F** at the thickest part (thighs are happier at 80°C+).\n* **Rest 5–10 minutes** before cutting. Skipping the rest is the most common reason chicken turns out dry." },
+        { keys: ["onion", "onions", "caramelize", "caramelise"], answer: "**Onions:**\n\n* **Sweat** (soft, translucent): medium-low heat with a pinch of salt, 8–10 minutes.\n* **Caramelise** (deep, jammy gold): low heat and patience — **40–50 minutes**, stirring occasionally. A splash of water when they stick lifts the flavour off the pan.\n* To avoid tears, **chill the onion for 15 minutes** first and use a very sharp knife." },
+        { keys: ["salt", "salty", "oversalted", "bland", "flat", "taste"], answer: "**Seasoning rescue:**\n\n* **Too salty?** Add acid (lemon, vinegar), a little sugar, or extra unsalted base (stock, coconut milk, tomatoes, potato) to dilute.\n* **Tastes flat?** It usually needs *acid* more than salt — finish with lemon juice or vinegar.\n* Season **in layers** — a pinch at each stage builds depth, and always taste before the final adjustment." },
+        { keys: ["thicken", "thick", "runny", "watery", "too thin"], answer: "**Thickening a sauce or soup:**\n\n* **Reduce**: simmer uncovered — the simplest, most flavourful method.\n* **Slurry**: mix 1 tbsp cornflour with 2 tbsp cold water, stir in, and simmer 1–2 minutes.\n* **Roux**: cook equal parts butter and flour for a minute, then whisk in the liquid.\n* **Blend** a portion of beans, potato or vegetables back into the pot — naturally creamy, no extras needed." },
+        { keys: ["bread", "dough", "yeast", "bake", "baking"], answer: "**Baking & bread basics:**\n\n* **Weigh ingredients** with a scale — cups vary wildly.\n* Yeast likes **warm (not hot) water** around 38°C / 100°F.\n* **Knead** until the dough passes the *windowpane test* (stretches thin without tearing).\n* Let it **rise until doubled**, and for crisp crusts bake with steam (a tray of hot water in the oven)." },
+        { keys: ["vegetable", "vegetables", "roast", "roasting", "broccoli", "carrot", "potato", "potatoes"], answer: "**Brilliant roasted vegetables:**\n\n* **High heat** — 220°C / 425°F — is the secret to caramelised edges.\n* Cut pieces **evenly** and give them **space** on the tray; crowding makes them steam.\n* Toss with oil and salt, and **preheat the tray** so they sizzle on contact.\n* Finish with lemon juice, fresh herbs or a dusting of parmesan." },
+        { keys: ["fish", "salmon", "shrimp", "prawn", "prawns", "seafood"], answer: "**Fish & seafood:**\n\n* Cook **hot and fast** — most fish needs just 3–4 minutes per side. Salmon is done at about 52–55°C (it should still look slightly translucent in the centre).\n* **Pat dry** and start skin-side down in a hot, oiled pan; press gently for 10 seconds so the skin stays flat.\n* Shrimp are ready the moment they turn **pink and curl into a loose 'C'** — a tight 'O' means overcooked." },
+        { keys: ["beans", "lentils", "chickpeas", "pulses", "dal", "dhal"], answer: "**Beans & lentils:**\n\n* Soak dried beans overnight; **add salt to the cooking water** — it no longer toughens them and seasons them through.\n* Lentils need no soaking: red lentils ~15 min, brown/green 25–30 min.\n* Bloom spices in hot oil or ghee (a *tadka*) and pour over at the end for a huge flavour lift." },
+        { keys: ["knife", "chop", "dice", "mince", "slice", "cutting"], answer: "**Knife skills:**\n\n* A **sharp knife is safer** than a dull one — it won't slip.\n* Use the **claw grip**: curl your fingertips under, and let your knuckles guide the blade.\n* Place a damp cloth under the board so it doesn't slide.\n* Cut pieces to **equal sizes** so everything cooks at the same rate." },
+        { keys: ["store", "storage", "leftover", "leftovers", "fridge", "freeze", "freezer", "keep fresh"], answer: "**Storing food safely:**\n\n* Cool cooked food **within 2 hours**, then refrigerate in shallow, airtight containers.\n* Most leftovers keep **3–4 days** in the fridge; soups, stews and curries freeze well for 2–3 months.\n* **Reheat until steaming hot** all the way through. Cooked rice should be chilled quickly and eaten within a day." },
+        { keys: ["marinate", "marinade", "marinating"], answer: "**Marinating:**\n\n* A good marinade = **fat + acid + salt + aromatics** (e.g. oil, lemon or yoghurt, soy or salt, garlic and spices).\n* Chicken: 2–12 hours. Fish & seafood: only **15–30 minutes** (acid will 'cook' them). Beef & lamb: 4–24 hours.\n* **Pat off excess** marinade before searing, or it will steam rather than brown." },
+        { keys: ["soup", "stock", "broth"], answer: "**Soup & stock:**\n\n* Build flavour first: **sweat aromatics** (onion, carrot, celery, garlic) slowly, then add spices and tomato paste and let them toast briefly.\n* **Simmer, never boil hard** — gentle bubbles keep broths clear and flavours clean.\n* Finish with **acid and fresh herbs** (lemon, parsley, coriander) — it brightens the entire bowl." },
+      ];
+      const kbHit = KITCHEN_KB.find((entry) => hasWord(...entry.keys));
 
       if (isGreeting) {
         if (contextRecipe) {
@@ -1653,6 +1673,9 @@ Keep your responses friendly, concise, highly informative, and easy to read. Str
         } else {
           reply = "Ah! A classic culinary improvisation! If you need to substitute **chicken or beef**, try extra-firm seared tofu or hearty portobello mushrooms. For **chickpeas or lentils**, white cannellini beans work wonderfully. For **pasta or wheat**, zucchini ribbons or rice noodles are splendid gluten-free alternatives. Tell me which ingredient you wish to replace, and I shall craft a flawless swap!";
         }
+      }
+      else if (kbHit && !(contextRecipe && (isSteps || isTrivia))) {
+        reply = `Ah, a wonderful question! 👨‍🍳\n\n${kbHit.answer}\n\nShall I help you with anything else in the kitchen?`;
       }
       else if (isSteps) {
         if (contextRecipe && Array.isArray(contextRecipe.instructions)) {
@@ -1740,25 +1763,11 @@ Keep your responses friendly, concise, highly informative, and easy to read. Str
         }
       }
       else {
-        // Hash message to deterministically select one of 5 gorgeous responses to maximize diversity
-        let hash = 0;
-        for (let i = 0; i < message.length; i++) {
-          hash = message.charCodeAt(i) + ((hash << 5) - hash);
-        }
-        const index = Math.abs(hash) % 5;
-        
-        const dynamicReplies = [
-          "Ah, a fascinating culinary inquiry! 👨‍🍳 While my offline copper stove is simmering, here is a chef secret: always finish your savory dishes with a tiny splash of fresh acid (like lemon juice or vinegar) right at the end. It instantly wakes up all the flavors! What else can I guide you with?",
-          "Mamma Mia! Your curiosity is like a rolling boil! 👨‍🍳 When cooking, remember to always toast your dry spices in hot oil for 30 seconds before adding liquids to unlock their full essential oils. What other kitchen questions do you have?",
-          "A splendid question from my promising kitchen apprentice! 👨‍🍳 A universal tip from my French training: never overcrowd your pan when searing. If ingredients touch, they steam instead of forming that beautiful golden crust. Tell me, are we looking to adjust steps, find a substitution, or pair this with a drink?",
-          "My culinary instincts are tingling! 👨‍🍳 Here is a major secret: if your sauce or soup tastes too salty, add a peeled, halved potato. It will act like a sponge and absorb excess sodium as it simmers! What other kitchen mysteries shall we solve?",
-          "Magnificent! Food is a bridge between cultures. 👨‍🍳 Remember to always season in layers—a pinch of salt when sautéing, a pinch while simmering, and a final adjust before plating. This builds deep, three-dimensional flavor. Let me know what specific recipe details you need!"
-        ];
-        
+        const topic = message.length > 90 ? message.slice(0, 87) + "..." : message;
         if (contextRecipe) {
-          reply = `Mamma Mia! What a delightful kitchen inquiry! While our digital stove is simmering in offline mode, let me give you a custom tip for your ${rName}:\n\n* **Season in Layers**: Always salt the dish slightly at each phase (aromatics, simmering, and plating) to build a multidimensional flavor profile.\n* **Fresh Herb Finish**: Always fold in your soft leafy herbs (like cilantro, basil, or parsley) at the absolute end, off the heat, so they retain their bright, fresh color and aroma.\n\nLet me know if you would like to explore **substitutions**, **cooking instructions**, **cultural history**, or **pairings** for this dish!`;
+          reply = `Ah, a thoughtful question about ${rName}! 👨‍🍳 Here is what I can do from my recipe book right now:\n\n* Say **"steps"** and I'll walk you through the method\n* Say **"pro tips"** for my chef secrets\n* Ask about a **substitution**, **pairing**, **nutrition** or the **history** of the dish\n\nFor your question — *"${topic}"* — my full AI kitchen brain is resting at the moment, but the golden rule for this dish is: **season in layers, taste often, and finish with a touch of acid.**`;
         } else {
-          reply = dynamicReplies[index];
+          reply = `Ah, a splendid question — *"${topic}"*! 👨‍🍳\n\nMy full AI kitchen brain is resting right now, but my recipe book is open. I can help instantly with:\n\n* **Techniques**: rice, pasta, eggs, searing, roasting, onions, thickening sauces, baking\n* **Substitutions** for almost any ingredient\n* **Pairings, nutrition and food history** for any recipe you open\n\nTry asking something like *"How do I cook perfect rice?"* or open a recipe and ask me for its **steps** or **pro tips**.`;
         }
       }
 
@@ -1779,8 +1788,17 @@ Keep your responses friendly, concise, highly informative, and easy to read. Str
     });
   });
 
+  return app;
+}
+
+async function startServer() {
+  const app = createApp();
+  const PORT = Number(process.env.PORT) || 3000;
+
   // Vite middleware for development
   if (process.env.NODE_ENV !== "production") {
+    const viteModule = "vite";
+    const { createServer: createViteServer } = await import(/* @vite-ignore */ viteModule);
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: "spa",
@@ -1799,4 +1817,9 @@ Keep your responses friendly, concise, highly informative, and easy to read. Str
   });
 }
 
-startServer();
+// On Vercel the Express app is mounted by the functions in /api instead of listening on a port.
+if (!process.env.VERCEL) {
+  startServer();
+}
+
+export default createApp;

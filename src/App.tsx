@@ -310,25 +310,34 @@ export default function App() {
             An heirloom-quality collection of the world's great dishes, matched to what's in your kitchen and annotated with the history behind every plate.
           </p>
           <div className="ornament mt-8 text-[10px] tracking-[0.4em] uppercase">◆</div>
+
+          <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-px bg-gold/30 border border-gold/30 text-left" id="chef-promise">
+            {[
+              { Icon: BookOpen, title: "Heirloom Recipes", text: "Authentic dishes with their cultural history and a native-script name." },
+              { Icon: Flame, title: "Chef's Technique", text: "Step-by-step methods with pro tips from the professional kitchen." },
+              { Icon: Sparkles, title: "Your Pantry, Perfected", text: "Cook with what you already have. Chef Gusto answers every question." },
+            ].map(({ Icon, title, text }) => (
+              <div key={title} className="bg-[#FAF6EC] p-5 flex gap-3.5 items-start">
+                <Icon className="w-5 h-5 text-[#8A2B35] shrink-0 mt-0.5" />
+                <div>
+                  <h3 className="font-serif font-bold text-sm text-[#1C1917]">{title}</h3>
+                  <p className="text-[11px] text-stone-500 leading-relaxed mt-1">{text}</p>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* Main Workspace Layout */}
-      <main className="flex-1 max-w-7xl w-full mx-auto p-6 md:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 overflow-hidden" id="main-workspace">
+      <main className="flex-1 max-w-7xl w-full mx-auto p-6 md:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12" id="main-workspace">
         
         {/* Left Side: Cooking Setup & Inputs */}
-        <aside className="lg:col-span-4 flex flex-col gap-8 lg:max-h-[calc(100vh-140px)] lg:overflow-y-auto pr-1" id="workspace-sidebar">
+        <aside className="lg:col-span-4 flex flex-col gap-8" id="workspace-sidebar">
           
           <IngredientSelector 
             selectedIngredients={selectedIngredients}
             onChange={setSelectedIngredients}
-          />
-
-          <DietarySelector
-            dietaryRestrictions={dietaryRestrictions}
-            onChangeDietary={setDietaryRestrictions}
-            cuisinePreference={cuisinePreference}
-            onChangeCuisine={setCuisinePreference}
           />
 
           {/* Action Trigger Box */}
@@ -363,6 +372,13 @@ export default function App() {
             </motion.button>
           </div>
 
+          <DietarySelector
+            dietaryRestrictions={dietaryRestrictions}
+            onChangeDietary={setDietaryRestrictions}
+            cuisinePreference={cuisinePreference}
+            onChangeCuisine={setCuisinePreference}
+          />
+
           {/* Prompt status feedback */}
           {error && (
             <div className="p-4 bg-rose-50 border border-rose-100 text-rose-800 rounded-md flex gap-3 text-xs" id="error-banner">
@@ -376,7 +392,7 @@ export default function App() {
         </aside>
 
         {/* Right Side: Tab Contents */}
-        <section className="lg:col-span-8 flex flex-col overflow-hidden" id="workspace-content">
+        <section className="lg:col-span-8 flex flex-col min-w-0" id="workspace-content">
           <AnimatePresence mode="wait">
             
             {/* TAB 1: EXPLORE MATCHES */}

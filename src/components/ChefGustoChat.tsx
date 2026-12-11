@@ -196,10 +196,13 @@ export default function ChefGustoChat({ activeRecipe }: ChefGustoChatProps) {
   };
 
   const renderBoldText = (text: string) => {
-    const parts = text.split(/\*\*([\s\S]*?)\*\*/g);
+    const parts = text.split(/(\*\*[^*]+\*\*|\*[^*\s][^*]*\*)/g);
     return parts.map((part, index) => {
-      if (index % 2 === 1) {
-        return <strong key={index} className="font-extrabold text-[#8A2B35]">{part}</strong>;
+      if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+        return <strong key={index} className="font-bold text-[#8A2B35]">{part.slice(2, -2)}</strong>;
+      }
+      if (part.startsWith("*") && part.endsWith("*") && part.length > 2) {
+        return <em key={index} className="italic">{part.slice(1, -1)}</em>;
       }
       return part;
     });
@@ -300,7 +303,7 @@ export default function ChefGustoChat({ activeRecipe }: ChefGustoChatProps) {
                     <div
                       className={`max-w-[85%] rounded-md px-4 py-3 shadow-xs ${
                         isGusto
-                          ? "bg-white border border-[#1C1917]/5 text-stone-800 rounded-tl-none font-serif italic"
+                          ? "bg-white border border-[#1C1917]/5 text-stone-800 rounded-tl-none font-sans"
                           : "bg-[#1C1917] text-white rounded-tr-none font-sans"
                       }`}
                     >
@@ -323,7 +326,7 @@ export default function ChefGustoChat({ activeRecipe }: ChefGustoChatProps) {
 
               {isTyping && (
                 <div className="flex justify-start">
-                  <div className="bg-white border border-[#1C1917]/5 rounded-md rounded-tl-none px-4 py-3 flex items-center gap-1.5 text-stone-500 font-serif italic text-xs shadow-xs">
+                  <div className="bg-white border border-[#1C1917]/5 rounded-md rounded-tl-none px-4 py-3 flex items-center gap-1.5 text-stone-500 font-sans text-xs shadow-xs">
                     <div className="flex gap-1">
                       <motion.span 
                         animate={{ y: [0, -6, 0] }}

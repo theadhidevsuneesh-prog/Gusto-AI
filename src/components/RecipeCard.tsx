@@ -37,15 +37,7 @@ export default function RecipeCard({
       className="bg-white border border-gold/40 shadow-[0_1px_0_0_#B08D4C33,0_8px_24px_-12px_rgba(28,25,23,0.18)] rounded-sm overflow-hidden flex flex-col group h-full relative before:absolute before:inset-1.5 before:border before:border-gold/25 before:pointer-events-none before:z-10"
       id={`recipe-card-${recipe.id}`}
     >
-      {/* Decorative Food Icon background for Artistic Flair */}
-      <div className="absolute top-4 left-4 text-2xl opacity-30 group-hover:scale-115 transition-transform select-none pointer-events-none duration-300">
-        {recipe.originCountry.toLowerCase().includes("mexic") ? "🌮" : 
-         recipe.originCountry.toLowerCase().includes("maroc") || recipe.originCountry.toLowerCase().includes("moroc") ? "🥘" :
-         recipe.originCountry.toLowerCase().includes("indi") ? "🍛" : 
-         recipe.originCountry.toLowerCase().includes("singap") || recipe.originCountry.toLowerCase().includes("china") || recipe.originCountry.toLowerCase().includes("japan") ? "🥢" : "🍲"}
-      </div>
-
-      <div className="p-6 flex-1 flex flex-col justify-between pt-12">
+      <div className="p-6 flex-1 flex flex-col justify-between pt-7">
         <div>
           <div className="flex justify-between items-start gap-2 mb-3">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#FAF6EC] border border-[#1C1917]/10 text-[#8A2B35] font-bold text-[9px] uppercase tracking-widest rounded-lg">
